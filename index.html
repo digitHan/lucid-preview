@@ -8,6 +8,9 @@
 <meta name="description" content="오프라인 공간을 메타포트로 스캔해 3D 투어로 기록합니다. 공공기관과 기업 시설의 VR 스캔, 공간 디지털 아카이빙, 전용 뷰어, 공사 전후 비교.">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="c360/lib/core/index.css">
+<link rel="stylesheet" href="c360/compare360.css">
+<script type="importmap">{ "imports": { "three": "./c360/lib/three/three.module.min.js", "@photo-sphere-viewer/core": "./c360/lib/core/index.module.js" } }</script>
 <link rel="stylesheet" href="css/v8_dark.css">
 </head>
 <body>
@@ -73,10 +76,7 @@
       <p>공사 전후 비교는 지금 바로 넣을 수 있습니다. 나머지 다섯 가지는 투어마다 범위와 일정을 정해 개발합니다.</p>
     </div>
     
-    <div class="pair">
-      <figure><img src="img/v8/ba_before.jpg" alt="공사 전, 마감 전의 빈 실내" width="1600" height="893"><figcaption>공사 전</figcaption></figure>
-      <figure><img src="img/v8/ba_after.jpg" alt="공사 후, 마감을 마친 같은 실내" width="1600" height="893"><figcaption>공사 후</figcaption></figure>
-    </div>
+    <div style="width:min(1280px,100% - 64px);margin:0 auto"><div class="c360box wide" id="c360home"></div></div>
     <div class="w">
       <a class="pair-t" href="02_서비스.html#record">
         <h3>공사 전후 비교</h3>
@@ -174,5 +174,9 @@
     <div class="biz"><span>상호 디지트</span> <span>대표 한기준</span> <span>사업자등록번호 232-01-32125</span> <span>통신판매업신고 제2022-서울마포-1835호</span></div>
   </div>
 </footer>
+<script type="module">
+import { mountCompare360 } from './c360/compare360.js';
+mountCompare360(document.getElementById('c360home'), { before: 'c360/img/before_360.jpg', after: 'c360/img/after_360.jpg', hint: '끌어서 돌리고 선을 끌어 비교합니다' });
+</script>
 </body>
 </html>
