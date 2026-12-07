@@ -22,10 +22,15 @@
     <nav aria-label="주 메뉴">
       <a href="02_서비스.html">서비스</a>
       <a href="08_투어체험.html">투어 체험</a>
+      <a href="03_사례.html">사례</a>
       <a href="04_공공기관안내.html">공공기관 안내</a>
-      <a href="07_문의.html">견적 문의</a>
+      <a href="05_진행과비용.html">진행과 비용</a>
+      <a href="06_회사소개.html">회사 소개</a>
+      <a href="07_문의.html">제작 문의</a>
     </nav>
+    <button class="mbtn" type="button" aria-expanded="false" aria-controls="mnav"><span class="bars" aria-hidden="true"></span>메뉴</button>
   </div>
+  <div class="mnav" id="mnav" hidden><div class="w"><a href="02_서비스.html">서비스</a><a href="08_투어체험.html">투어 체험</a><a href="03_사례.html">사례</a><a href="04_공공기관안내.html">공공기관 안내</a><a href="05_진행과비용.html">진행과 비용</a><a href="06_회사소개.html">회사 소개</a><a href="07_문의.html">제작 문의</a></div></div>
 </header>
 
 <main>
@@ -101,8 +106,8 @@
           <img src="img/v8/f4_heat.jpg" alt="" width="1600" height="893">
         </a>
         <a href="02_서비스.html#secure">
-          <h3><svg class="pg" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>비밀번호와 열람 기한</h3>
-          <p>투어에 비밀번호를 걸고 열람 마감일을 정합니다. 누가 언제 열었는지 기록이 남습니다.</p>
+          <h3><svg class="pg" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>비밀번호와 공개 범위</h3>
+          <p>투어마다 공개, 링크로만, 비밀번호, 비공개 가운데 하나를 고릅니다.</p>
           <img src="img/v8/f5_secure.jpg" alt="" width="1600" height="893">
         </a>
         <a href="02_서비스.html#sales">
@@ -164,7 +169,7 @@
       <div class="cta">
         <a class="btn k" href="07_문의.html">견적 문의</a>
         
-        <a class="btn l" href="07_문의.html#brochure">소개서 내려받기</a>
+        <a class="btn l" href="07_문의.html#brochure">소개서 받기</a>
       </div>
     </div>
   </section>
@@ -173,9 +178,15 @@
 <footer>
   <div class="w">
     <div class="f1"><strong class="flogo"><img src="img/logo_lucidspace.svg" alt="루시드스페이스" width="55" height="32"></strong> <a class="lk" href="07_문의.html">견적 문의</a></div>
+    <nav class="fnav" aria-label="사이트 지도"><a href="02_서비스.html">서비스</a> <a href="08_투어체험.html">투어 체험</a> <a href="03_사례.html">사례</a> <a href="04_공공기관안내.html">공공기관 안내</a> <a href="05_진행과비용.html">진행과 비용</a> <a href="06_회사소개.html">회사 소개</a> <a href="07_문의.html">제작 문의</a></nav>
     <div class="biz"><span>상호 디지트</span> <span>대표 한기준</span> <span>사업자등록번호 232-01-32125</span> <span>통신판매업신고 제2026-안양동안-1056호</span></div>
   </div>
 </footer>
+<script>
+(function(){var b=document.querySelector('.mbtn'),m=document.getElementById('mnav');if(!b||!m)return;
+b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);m.hidden=!o;document.querySelector('.top').classList.toggle('open',o)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){b.click();b.focus()}});})();
+</script>
 <script type="module">
 import { mountCompare360 } from './c360/compare360.js';
 mountCompare360(document.getElementById('c360home'), { before: 'c360/img/before_360.jpg', after: 'c360/img/after_360.jpg', hint: '끌어서 돌리고 선을 끌어 비교합니다' });
