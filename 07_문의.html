@@ -94,7 +94,7 @@
         </fieldset>
         <div class="agree">
           <label class="ck1"><input type="checkbox" id="i_agree" required><span>개인정보 수집과 이용에 동의합니다 <em>필수</em></span></label>
-          <button type="button" class="pv" aria-expanded="false" aria-controls="pvd">내용 보기</button><div id="pvd" hidden><p>수집 항목: 이름, 기관명 또는 회사명, 이메일, 연락처, 문의 내용<br>목적: 문의에 답하는 데만 씁니다<br>보관 기간: 답변 후 1년이 지나면 지웁니다<br>동의하지 않으셔도 되지만, 그러면 답변을 드릴 수 없습니다.</p></div>
+          <button type="button" class="pv" aria-expanded="false" aria-controls="pvd">내용 보기</button><div id="pvd" hidden><p>수집 항목: 이름, 기관명 또는 회사명, 이메일, 연락처, 문의 내용<br>목적: 문의에 답하는 데만 씁니다<br>보관 위치: 디지트 업무 메일과 구글 시트(접수 기록)<br>보관 기간: 답변 후 1년이 지나면 지웁니다<br>동의하지 않으셔도 되지만, 그러면 답변을 드릴 수 없습니다.</p></div>
         </div>
         <p class="ferr" id="ferr" role="alert"></p>
         <button class="btn k" type="submit" id="fsend">문의 보내기</button>
@@ -152,6 +152,7 @@ f.addEventListener('submit',async function(e){
   try{
     var r=await LucidSend.send({form:'lucid',subject:'[루시드스페이스 문의] '+$('i_org').value.trim()+' '+$('i_type').value.trim(),email:$('i_email').value.trim(),name:$('i_name').value.trim(),fields:fields,hp:$('i_site').value});
     if(r&&r.test){err.classList.add('info');err.textContent='이 화면에서는 아직 문의가 전송되지 않습니다. 입력하신 내용은 보내지 않았습니다.';btn.disabled=false;btn.textContent='문의 보내기';return}
+    if(!(r&&r.ok)){throw new Error('보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.')}
     f.hidden=true;$('qdone').hidden=false;$('qdone').focus();
   }catch(x){err.textContent=x.message||'보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.';btn.disabled=false;btn.textContent='문의 보내기'}
 });
