@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>루시드스페이스 | 메타포트 3D 투어와 전용 뷰어 제작</title>
+<meta name="description" content="오프라인 공간을 메타포트로 스캔해 3D 투어로 기록합니다. 공공기관과 기업 시설의 VR 스캔, 공간 디지털 아카이빙, 전용 뷰어, 공사 전후 비교.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/v8_dark.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="w">
+    <a class="nm" href="./">루시드스페이스</a>
+    <nav aria-label="주 메뉴">
+      <a href="02_서비스.html">서비스</a>
+      <a href="08_투어체험.html">투어 체험</a>
+      <a href="04_공공기관안내.html">공공기관 안내</a>
+      <a href="07_문의.html">견적 문의</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <img src="img/v8/01_hero.jpg" alt="낮은 조명 아래 작품이 걸린 넓은 전시실" width="2560" height="1429" fetchpriority="high">
+    <div class="w">
+      <h1>오프라인 공간을<br><span class="nb">디지털 기록으로 남깁니다</span></h1>
+      <p><span class="ln">건물 안과 밖을 메타포트로 스캔해 3D 투어로 만듭니다.</span><span class="ln">보고서와 회의 자료에 링크로 붙여 쓰시면 됩니다.</span></p>
+      <div class="cta">
+        <a class="btn k" href="07_문의.html">견적 문의</a>
+        <a class="btn l" href="08_투어체험.html">투어 열어 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="service">
+    <div class="w head st">
+      <h2><span class="ln">스캔하고, 뷰어를 만들고,</span><span class="ln">용역 서류까지 챙깁니다</span></h2>
+      <p>스캔이나 뷰어 하나만 의뢰하셔도 됩니다. 필요하면 드론 촬영도 같이 합니다.</p>
+    </div>
+    <div class="mosaic">
+      <figure>
+        <div class="ph"><img src="img/v8/s1_scan.jpg" alt="넓은 창과 낮은 가구가 놓인 실내" width="1600" height="893"></div>
+        <h3>VR 스캔</h3>
+        <figcaption>
+          <p>메타포트 카메라를 자리마다 옮겨 가며 건물 안과 밖을 찍습니다. 보는 사람은 화면 속 바닥을 눌러 이동하고, 벽과 문 사이 길이를 참고 치수로 잴 수 있습니다.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><img src="img/v8/s2_viewer.jpg" alt="조명이 비추는 전시 공간" width="1600" height="893"></div>
+        <h3>전용 뷰어</h3>
+        <figcaption>
+          <p>기관이나 회사 전용 투어 페이지를 만듭니다. 필요한 자리마다 설명 글과 첨부 파일을 달고, 공사 전후 비교 같은 기능을 넣습니다.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><img src="img/v8/s3_public.jpg" alt="긴 책상이 놓인 조용한 열람실" width="1600" height="893"></div>
+        <h3>공공 용역 패키지</h3>
+        <figcaption>
+          <p>스캔과 전용 뷰어를 한 계약으로 묶습니다. 용역 완료계, 검사검수 서류, 결과보고서도 저희가 준비합니다.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="feature">
+    <div class="w head">
+      <h2><span class="ln">투어에 붙이는</span><span class="ln">기능 여섯 가지</span></h2>
+      <p>공사 전후 비교는 지금 바로 넣을 수 있습니다. 나머지 다섯 가지는 투어마다 범위와 일정을 정해 개발합니다.</p>
+    </div>
+    
+    <div class="pair">
+      <figure><img src="img/v8/ba_before.jpg" alt="공사 전, 마감 전의 빈 실내" width="1600" height="893"><figcaption>공사 전</figcaption></figure>
+      <figure><img src="img/v8/ba_after.jpg" alt="공사 후, 마감을 마친 같은 실내" width="1600" height="893"><figcaption>공사 후</figcaption></figure>
+    </div>
+    <div class="w">
+      <a class="pair-t" href="02_서비스.html#record">
+        <h3>공사 전후 비교</h3>
+        <p>공사 전과 공사 후 360 화면을 같은 방향으로 함께 돌려 봅니다. 가운데 손잡이를 좌우로 끌어 달라진 곳을 찾습니다.</p>
+      </a>
+      <div class="rows">
+        <a href="02_서비스.html#guide">
+          <h3>다국어와 음성 해설</h3>
+          <p>한국어, 영어, 중국어, 일본어 버튼으로 설명 글을 바꿉니다. 정해 둔 구역에 들어가면 해설 음성이 나옵니다.</p>
+          <img src="img/v8/f2_guide.jpg" alt="" width="1600" height="893">
+        </a>
+        <a href="02_서비스.html#data">
+          <h3>접속 통계와 월간 리포트</h3>
+          <p>지금 몇 명이 어느 방을 보고 있는지 보이고, 매달 PDF 리포트가 나옵니다.</p>
+          <img src="img/v8/f3_data.jpg" alt="" width="1600" height="893">
+        </a>
+        <a href="02_서비스.html#data">
+          <h3>체류 히트맵</h3>
+          <p>방문자가 오래 머문 자리와 오래 본 방향이 색으로 표시됩니다. 매장, 쇼룸, 상가처럼 손님이 오가는 공간에 맞습니다.</p>
+          <img src="img/v8/f4_heat.jpg" alt="" width="1600" height="893">
+        </a>
+        <a href="02_서비스.html#secure">
+          <h3>비밀번호와 열람 기한</h3>
+          <p>투어에 비밀번호를 걸고 열람 마감일을 정합니다. 누가 언제 열었는지 기록이 남습니다.</p>
+          <img src="img/v8/f5_secure.jpg" alt="" width="1600" height="893">
+        </a>
+        <a href="02_서비스.html#sales">
+          <h3>투어 안 상담 신청</h3>
+          <p>투어를 보다가 그 화면에서 상담을 신청하고 방문 날짜를 고릅니다.</p>
+          <img src="img/v8/f6_sales.jpg" alt="" width="1600" height="893">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="w">
+      
+      <div class="spec">
+        <h2><span class="ln">지금까지 촬영한</span><span class="ln">건수와 면적</span></h2>
+        <dl>
+        <div><dd>149<small>건</small></dd><dt>촬영 프로젝트</dt></div>
+        <div><dd>905,478<small>m²</small></dd><dt>촬영 면적</dt></div>
+        </dl>
+      </div>
+      <ul class="logos">
+        <li><img src="img/partners/08_hyundai.svg" alt="현대자동차"></li>
+        <li><img src="img/partners/09_kia.svg" alt="기아"></li>
+        <li><img src="img/partners/05_posco.svg" alt="포스코"></li>
+        <li><img class="zoom" src="img/partners/03_kict.svg" alt="한국건설기술연구원"></li>
+        <li><img src="img/partners/06_daewoo.svg" alt="대우건설"></li>
+        <li><img src="img/partners/07_hdc.svg" alt="HDC현대산업개발"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="w head st">
+      <h2><span class="ln">담당자가 먼저 묻는</span><span class="ln">세 가지</span></h2>
+      <p>발주 절차, 공개 범위, 기간과 비용을 따로 정리했습니다. 내부 보고서에 그대로 옮기셔도 됩니다.</p>
+    </div>
+    <div class="w q">
+      <a href="04_공공기관안내.html">
+        <h3>견적부터 결과보고서까지</h3>
+        <div><p>계약 절차, 제출 서류, 납품물 목록을 순서대로 적었습니다.</p> <span class="lk">공공기관 안내</span></div>
+      </a>
+      <a href="04_공공기관안내.html#data">
+        <h3>누가 볼 수 있게 할지</h3>
+        <div><p>투어를 비공개로 두는 방법과 공개 범위를 정하는 방법을 적었습니다.</p> <span class="lk">공개 범위 안내</span></div>
+      </a>
+      <a href="05_진행과비용.html">
+        <h3>기간과 견적 기준</h3>
+        <div><p>견적은 면적, 층수, 넣을 기능, 호스팅 기간에 따라 달라집니다. 단계별로 걸리는 기간도 적었습니다.</p> <span class="lk">진행과 비용</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="ask" id="ask">
+    <img src="img/v8/ask.jpg" alt="" width="2560" height="1429">
+    <div class="w">
+      <h2><span class="ln">면적과 희망 일정을 알려 주시면</span><span class="ln">견적을 보내 드립니다</span></h2>
+      <p>기관명, 공간 종류, 면적, 희망 일정을 남겨 주세요. 3영업일 안에 연락드립니다.</p>
+      <div class="cta">
+        <a class="btn k" href="07_문의.html">견적 문의</a>
+        
+        <a class="btn l" href="07_문의.html#brochure">소개서 내려받기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="f1"><strong>루시드스페이스</strong> <a class="lk" href="07_문의.html">견적 문의</a></div>
+    <div class="biz"><span>상호 디지트</span> <span>대표 한기준</span> <span>사업자등록번호 232-01-32125</span> <span>통신판매업신고 제2022-서울마포-1835호</span></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -18,7 +18,7 @@
 
 <header class="top">
   <div class="w">
-    <a class="nm" href="./">루시드스페이스</a>
+    <a class="nm" href="./"><img class="logo" src="img/logo_lucidspace.svg" alt="루시드스페이스" width="69" height="40"></a>
     <nav aria-label="주 메뉴">
       <a href="02_서비스.html">서비스</a>
       <a href="08_투어체험.html">투어 체험</a>
@@ -30,7 +30,8 @@
 
 <main>
   <section class="hero">
-    <img src="img/v8/01_hero.jpg" alt="낮은 조명 아래 작품이 걸린 넓은 전시실" width="2560" height="1429" fetchpriority="high">
+    <img src="img/v8/01_hero_office.jpg" alt="유리 회의실과 라운지가 있는 밝은 사무실" width="2560" height="1429" fetchpriority="high">
+    <canvas class="mesh" aria-hidden="true"></canvas>
     <div class="w">
       <h1>오프라인 공간을<br><span class="nb">디지털 기록으로 남깁니다</span></h1>
       <p><span class="ln">건물 안과 밖을 메타포트로 스캔해 3D 투어로 만듭니다.</span><span class="ln">보고서와 회의 자료에 링크로 붙여 쓰시면 됩니다.</span></p>
@@ -171,13 +172,83 @@
 
 <footer>
   <div class="w">
-    <div class="f1"><strong>루시드스페이스</strong> <a class="lk" href="07_문의.html">견적 문의</a></div>
+    <div class="f1"><strong class="flogo"><img src="img/logo_lucidspace.svg" alt="루시드스페이스" width="55" height="32"></strong> <a class="lk" href="07_문의.html">견적 문의</a></div>
     <div class="biz"><span>상호 디지트</span> <span>대표 한기준</span> <span>사업자등록번호 232-01-32125</span> <span>통신판매업신고 제2022-서울마포-1835호</span></div>
   </div>
 </footer>
 <script type="module">
 import { mountCompare360 } from './c360/compare360.js';
 mountCompare360(document.getElementById('c360home'), { before: 'c360/img/before_360.jpg', after: 'c360/img/after_360.jpg', hint: '끌어서 돌리고 선을 끌어 비교합니다' });
+</script>
+<script id="hero-mesh-data" type="application/json">{"photo":"img/v8/01_hero_office.jpg","iw":2560,"ih":1429,"edges":[[0.214,0.284,0.555,0.374],[0.214,0.675,0.555,0.6],[0.214,0.284,0.214,0.675],[0.555,0.374,0.555,0.6],[0.15,0.34,0.214,0.284],[0.15,0.63,0.214,0.675],[0.15,0.34,0.15,0.63],[0.3,0.307,0.3,0.656],[0.36,0.323,0.36,0.643],[0.414,0.337,0.414,0.631],[0.457,0.348,0.457,0.622],[0.5,0.359,0.5,0.612],[0.527,0.367,0.527,0.606],[0.01,0.325,0.15,0.34],[0.01,0.645,0.15,0.63],[0.035,0.33,0.035,0.645],[0.105,0.335,0.105,0.64],[0.275,0.252,0.565,0.343],[0.565,0.343,0.873,0.265],[0.275,0.252,0.6,0],[0.873,0.265,0.782,0],[0.555,0.374,0.87,0.305],[0.87,0.305,0.87,0.66],[0.87,0.305,1,0.28],[0.685,0.385,0.81,0.385],[0.685,0.385,0.685,0.54],[0.81,0.385,0.81,0.54],[0.685,0.46,0.81,0.46],[0.61,0.545,0.85,0.55],[0.85,0.55,0.85,0.72],[0.32,0.7,0.765,1]],"faces":[[[0.214,0.284],[0.555,0.374],[0.555,0.6],[0.214,0.675],1],[[0.555,0.374],[0.87,0.305],[0.87,0.66],[0.555,0.6],0.8],[[0.275,0.252],[0.6,0],[0.782,0],[0.873,0.265],0.7],[[0.32,0.7],[0.6,0.665],[1,0.76],[0.765,1],0.9]]}</script>
+<script>
+/* 첫 화면 모션(12-07 밤 디지트 "mesh 선, vr ar 느낌, 모션"): 공간 모서리 선이 차례로 그려지고 면 격자, 스캔 띠, 점구름.
+   좌표는 위 hero-mesh-data(사진 기준 0~1 비율)에만 있다. 사진을 바꾸면 그 JSON 만 고친다(원본 _조각/hero_mesh_data_18.json). 동영상 파일 안 씀 */
+(function(){
+var hero=document.querySelector('.hero'),img=hero&&hero.querySelector(':scope>img'),cv=hero&&hero.querySelector('.mesh'),dt=document.getElementById('hero-mesh-data');
+if(!cv||!cv.getContext||!dt)return;
+var M=JSON.parse(dt.textContent),EDGES=M.edges,FACES=M.faces,IW=M.iw,IH=M.ih,ctx=cv.getContext('2d');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,small=matchMedia('(max-width:560px)').matches,coarse=matchMedia('(pointer:coarse)').matches;
+var N=small?260:(coarse?520:900),pts=[],W=0,H=0,dpr=1,map=null,t0=performance.now(),run=true,frame=0,tilt={x:0,y:0,tx:0,ty:0};
+var INK='236,235,231',BR='196,166,112',SH='rgba(11,11,11,';
+function lerp2(F,u,v){var a=F[0],b=F[1],c=F[2],d=F[3];return [(1-u)*(1-v)*a[0]+u*(1-v)*b[0]+u*v*c[0]+(1-u)*v*d[0],(1-u)*(1-v)*a[1]+u*(1-v)*b[1]+u*v*c[1]+(1-u)*v*d[1]]}
+for(var f=0;f<FACES.length;f++){var F=FACES[f],n=Math.round(N/FACES.length*F[4]);
+ for(var i=0;i<n;i++){var q=lerp2(F,Math.random(),Math.random());pts.push({x:q[0],y:q[1],hit:-1e9,b:Math.random()<.5,r:.7+Math.random()*.7});}}
+function layout(){
+ var r=hero.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(window.devicePixelRatio||1,small?1.5:2);
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ var s=Math.max(W/IW,H/IH),op=getComputedStyle(img).objectPosition.split(' '),px=parseFloat(op[0])/100,py=parseFloat(op[1]||'50%')/100;
+ map={s:s,dx:(W-IW*s)*px,dy:(H-IH*s)*py};
+}
+function P(x,y){return [map.dx+x*IW*map.s,map.dy+y*IH*map.s]}
+function seg(a,b,w,c){ctx.lineWidth=w;ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+function draw(now){
+ var t=(now-t0)/1000;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ /* 면 격자: 선이 다 그려진 뒤 서서히(밝은 사진 위라 어두운 얇은 선) */
+ var g=reduce?1:Math.max(0,Math.min(1,(t-1-EDGES.length*.09)/1.5));
+ if(g>0){ctx.lineWidth=1;ctx.strokeStyle=SH+(.16*g)+')';ctx.beginPath();
+  for(var f=0;f<FACES.length;f++){var F=FACES[f];for(var s=1;s<8;s++){var u=s/8,p1=P.apply(0,lerp2(F,u,0)),p2=P.apply(0,lerp2(F,u,1)),p3=P.apply(0,lerp2(F,0,u)),p4=P.apply(0,lerp2(F,1,u));
+   ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.moveTo(p3[0],p3[1]);ctx.lineTo(p4[0],p4[1]);}}
+  ctx.stroke();}
+ /* 모서리 선: 어두운 얇은 테두리 위에 황동 선, 차례로 */
+ for(var i=0;i<EDGES.length;i++){var e=EDGES[i],k=reduce?1:Math.max(0,Math.min(1,(t-.3-i*.09)/.8));if(k<=0)continue;
+  var a=P(e[0],e[1]),b=P(e[2],e[3]),c=[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+  seg(a,c,3,SH+'.28)');seg(a,c,1.2,'rgba('+BR+','+(reduce?.85:.8+.2*(1-k))+')');
+  if(k>=1){ctx.fillStyle=SH+'.5)';ctx.fillRect(a[0]-3,a[1]-3,6,6);ctx.fillRect(b[0]-3,b[1]-3,6,6);ctx.fillStyle='rgba('+INK+',.95)';ctx.fillRect(a[0]-2,a[1]-2,4,4);ctx.fillRect(b[0]-2,b[1]-2,4,4);}
+ }
+ if(reduce)return;
+ /* 스캔 띠: 옆으로 천천히 */
+ var per=8,start=EDGES.length*.09+.8;if(t<start)return;
+ var ph=((t-start)%per)/per,sx=-.1+ph*1.2,X=P(sx,0)[0];
+ ctx.fillStyle='rgba('+BR+',.13)';ctx.fillRect(X-120,0,120,H);
+ ctx.fillStyle=SH+'.25)';ctx.fillRect(X-1,0,4,H);ctx.fillStyle='rgba('+BR+',.95)';ctx.fillRect(X,0,2,H);
+ /* 점구름: 띠가 지나가면 반짝였다가 옅게 남음 */
+ for(var j=0;j<pts.length;j++){var p=pts[j];
+  if(p.x<=sx&&p.x>sx-.02)p.hit=t;
+  var age=t-p.hit,al=age<0||age>per?0:(age<1.4?.7*(1-age/1.4)+.3:.3*(1-(age-1.4)/(per-1.4)));
+  if(al<=.01)continue;var q=P(p.x,p.y),z=p.r*(age<.3?3:1.8);
+  ctx.fillStyle=SH+(al*.22)+')';ctx.fillRect(q[0]-.5,q[1]-.5,z+1,z+1);
+  ctx.fillStyle='rgba('+(p.b?BR:INK)+','+Math.min(1,al+.1)+')';ctx.fillRect(q[0],q[1],z,z);
+ }
+}
+function loop(now){
+ if(!run)return;frame++;
+ if(!small||frame%2===0){
+  tilt.x+=(tilt.tx-tilt.x)*.06;tilt.y+=(tilt.ty-tilt.y)*.06;
+  cv.style.transform='perspective(1400px) rotateY('+(tilt.x*3.2).toFixed(3)+'deg) rotateX('+(-tilt.y*2.2).toFixed(3)+'deg)';
+  draw(now);
+ }
+ requestAnimationFrame(loop);
+}
+layout();
+if(reduce){draw(performance.now());addEventListener('resize',function(){layout();draw(performance.now())});return;}
+addEventListener('resize',layout);
+if(!coarse)hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tilt.tx=(e.clientX-r.left)/r.width-.5;tilt.ty=(e.clientY-r.top)/r.height-.5});
+hero.addEventListener('pointerleave',function(){tilt.tx=0;tilt.ty=0});
+if('IntersectionObserver' in window)new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(loop)}else if(!v)run=false}).observe(hero);
+document.addEventListener('visibilitychange',function(){if(document.hidden)run=false;else if(!run){run=true;requestAnimationFrame(loop)}});
+requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
