@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가상투어 제작 | 메타포트 촬영 3D 가상투어 - 루시드스페이스</title>
+<meta name="description" content="메타포트 촬영으로 만드는 3D 가상투어. 링크 하나로 웹에서 둘러보는 공간을 제작하고, 매장, 전시관, 사옥, 박물관에 맞게 구성합니다.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/v6.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="01_첫화면.html"><img src="img/logo_lucid.svg" alt="">루시드스페이스</a>
+    <ul class="menu">
+      <li><a href="02_서비스.html">서비스</a></li>
+      <li><a href="03_사례.html">사례</a></li>
+      <li><a href="04_공공기관안내.html">공공기관 안내</a></li>
+      <li><a href="05_진행과비용.html">진행과 비용</a></li>
+      <li><a href="06_회사소개.html">회사 소개</a></li>
+    </ul>
+    <a class="btn btn-point" href="07_문의.html">견적 문의</a>
+    <button class="burger" type="button" aria-label="메뉴 열기">메뉴</button>
+  </div>
+</header>
+
+<main>
+  
+  <section class="phead">
+    <div class="wrap">
+      <span class="label">투어 체험</span>
+      <h1>3D 가상투어 제작</h1>
+      
+      <p class="lead">메타포트 촬영으로 공간을 3D 가상투어로 만듭니다. 링크와 QR로 보내면 웹과 휴대폰에서 바로 열립니다. 아래 투어는 루시드스페이스가 직접 촬영한 디지트 라운지입니다.</p>
+    </div>
+  </section>
+
+  <section class="sec tour-sec" id="tour">
+    <div class="wrap">
+      
+      <div class="tour" id="tourBox">
+        <img src="img/scan3/02_vr.jpg" alt="소파와 긴 탁자가 놓인 디지트 라운지 투어 첫 화면" width="1600" height="807">
+        <button class="btn btn-point tour-go" type="button" onclick="var b=document.getElementById('tourBox');b.innerHTML='<iframe src=&quot;https://my.matterport.com/show/?m=fg6rRbkqEQV&amp;play=1&amp;qs=1&quot; title=&quot;디지트 라운지 3D 가상투어&quot; allow=&quot;fullscreen; xr-spatial-tracking&quot; allowfullscreen></iframe>';">투어 불러오기</button>
+      </div>
+      <p class="tour-cap">디지트 라운지, 메타포트 3D 가상투어. 마우스로 끌어 둘러보고, 바닥을 눌러 이동합니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="demo">
+    <div class="wrap">
+      <div class="sec-top">
+        <span class="label">기능 켜 보기</span>
+        <div>
+          <h2>투어 위에 <span class="nb">기능을 켜 봅니다</span></h2>
+          <p class="intro">납품하는 투어에 넣을 수 있는 기능을 미리 움직여 볼 수 있습니다. 비포 애프터 비교는 지금 납품하는 기능이고, 나머지는 투어마다 도입 범위를 상담해 정합니다.</p>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="demo-tabs" role="tablist" aria-label="기능 고르기">
+          <button type="button" role="tab" aria-selected="true" data-k="ba">비포 애프터 비교</button>
+          <button type="button" role="tab" aria-selected="false" data-k="lang">다국어 전환</button>
+          <button type="button" role="tab" aria-selected="false" data-k="pin">정보 핀</button>
+          <button type="button" role="tab" aria-selected="false" data-k="heat">시선과 체류 히트맵</button>
+        </div>
+        <div class="demo-stage">
+          
+          <div class="pane on" data-k="ba">
+            <div class="pair duo" id="duoBox">
+              <figure><figcaption class="nm">공사 전</figcaption><div class="scr"><img src="img/scan3/02_vr.jpg" alt="공사 전 투어 첫 화면"></div></figure>
+              <figure><figcaption class="nm">공사 후</figcaption><div class="scr"><img src="img/scan3/02_vr.jpg" alt="공사 후 투어 첫 화면"></div></figure>
+            </div>
+            <button class="btn btn-line duo-go" type="button" onclick="var u='https://my.matterport.com/show/?m=fg6rRbkqEQV&amp;play=1&amp;qs=1';document.querySelectorAll('#duoBox .scr').forEach(function(d,i){d.innerHTML='&lt;iframe src=&quot;'+u+'&quot; title=&quot;'+(i?'공사 후':'공사 전')+' 투어&quot; allow=&quot;fullscreen; xr-spatial-tracking&quot; allowfullscreen&gt;&lt;/iframe&gt;'});this.remove();">두 투어 불러오기</button>
+            <p class="pane-txt">공사 전과 공사 후 투어를 왼쪽과 오른쪽에 나란히 띄워, 같은 공간이 어떻게 바뀌었는지 함께 둘러봅니다.</p>
+          </div>
+          <div class="pane" data-k="lang">
+            <div class="scr">
+              <img src="img/scan3/f2.jpg" alt="밝은 스튜디오 실내 투어 화면">
+              <div class="pan lang demo-lang">
+                <button type="button" class="on" data-t="창가를 따라 긴 작업대와 수납장이 놓인 공간입니다.">한국어</button><button type="button" data-t="A space with a long workbench and storage along the windows.">EN</button><button type="button" data-t="沿着窗边摆放着长工作台和收纳柜的空间。">中文</button><button type="button" data-t="窓際に長い作業台と収納棚が並ぶ空間です。">日本語</button>
+              </div>
+              <div class="pan say"><span class="say-t">창가를 따라 긴 작업대와 수납장이 놓인 공간입니다.</span></div>
+            </div>
+            <p class="pane-txt">버튼 하나로 한국어, 영어, 중국어, 일본어가 바뀌고, 구역에 들어서면 해설이 흘러나옵니다.</p>
+          </div>
+          <div class="pane" data-k="pin">
+            <div class="scr">
+              <img src="img/scan3/04_drone.jpg" alt="책상과 의자가 놓인 작업 공간 실내 투어 화면">
+              <span class="pin" aria-hidden="true"></span>
+              <div class="pan pincard"><strong>정보 핀</strong><span>이 자리에 설명, 사진, 영상을 붙입니다.</span></div>
+            </div>
+            <p class="pane-txt">공간 속 원하는 자리에 설명, 사진, 영상을 붙입니다.</p>
+          </div>
+          <div class="pane" data-k="heat">
+            <div class="scr">
+              <img src="img/scan3/f4.jpg" alt="밝은 실내 투어 화면">
+              <svg class="heat" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="hb2"><feGaussianBlur stdDeviation="18"/></filter></defs><g filter="url(#hb2)" opacity=".55"><ellipse cx="150" cy="190" rx="70" ry="40" fill="#a3471f"/><ellipse cx="290" cy="150" rx="50" ry="34" fill="#a3471f"/><ellipse cx="150" cy="190" rx="34" ry="20" fill="#5e1f08"/></g></svg>
+            </div>
+            <p class="pane-txt">사람들이 어느 공간에 오래 머물고 어디를 오래 바라봤는지 색 지도로 보여 줍니다.</p>
+          </div>
+        </div>
+      </div>
+      <p class="feat-foot">기능 전체와 고객 유형별 조합은 <a href="02_서비스.html#record">서비스 기능 쇼룸</a>에 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="matterport">
+    <div class="wrap">
+      <div class="sec-top">
+        <span class="label">메타포트 촬영</span>
+        <div>
+          <h2>메타포트 촬영으로 <span class="nb">만드는 3D 투어</span></h2>
+          <p class="intro">메타포트 카메라로 공간을 촬영해 3D 가상투어로 만듭니다. 모든 투어에 아래 다섯 가지가 기본으로 들어갑니다.</p>
+        </div>
+      </div>
+      <ul class="methods five">
+        <li><h3>걷듯 이동하는 3D 투어</h3><p>공간 안을 걷듯이 옮겨 다니며 둘러봅니다.</p></li>
+        <li><h3>3D 입체 보기(돌하우스)</h3><p>건물을 밖에서 통째로 돌려 보며 구조를 한눈에 봅니다.</p></li>
+        <li><h3>평면도 보기</h3><p>위에서 내려다본 층 평면으로 전체 배치를 봅니다.</p></li>
+        <li><h3>길이 측정</h3><p>두 점을 찍어 실제 길이를 잽니다.</p></li>
+        <li><h3>정보 핀</h3><p>공간 속 원하는 자리에 설명, 사진, 영상을 붙입니다.</p></li>
+      </ul>
+    </div>
+  </section>
+  
+  <section class="sec" id="use">
+    <div class="wrap">
+      <div class="sec-top">
+        <span class="label">쓰임새</span>
+        <h2>이런 곳에 <span class="nb">가상투어를 씁니다</span></h2>
+      </div>
+      <div class="qlist">
+        <a href="02_서비스.html#guide"><span class="cat">가상전시관</span><h3>전시를 온라인으로 엽니다</h3><p>전시실을 그대로 옮겨 기간이 끝난 전시도 다시 볼 수 있게 남깁니다.</p></a>
+        <a href="02_서비스.html#sales"><span class="cat">온라인 쇼룸</span><h3>제품을 공간째 보여 줍니다</h3><p>진열된 모습 그대로 둘러보다가 제품을 눌러 설명을 봅니다.</p></a>
+        <a href="02_서비스.html#sales"><span class="cat">부동산 VR 투어</span><h3>방문 전에 먼저 둘러봅니다</h3><p>호실 구조와 채광을 미리 보고, 마음에 들면 바로 상담을 신청합니다.</p></a>
+        <a href="02_서비스.html#data"><span class="cat">매장 VR 투어</span><h3>매장을 링크 하나로 소개합니다</h3><p>매장 분위기를 그대로 보여 주고, 어디를 오래 봤는지 숫자로 확인합니다.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  document.querySelectorAll('.demo-tabs button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.demo-tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+    document.querySelectorAll('.demo-stage .pane').forEach(function(p){p.classList.toggle('on',p.dataset.k===b.dataset.k)});
+  })});
+  document.querySelectorAll('.demo-lang button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.demo-lang button').forEach(function(x){x.classList.toggle('on',x===b)});
+    document.querySelector('.say-t').textContent=b.dataset.t;
+  })});
+  </script>
+  <section class="band" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>면적과 희망 일정을 보내 주시면 견적을 드립니다</h2>
+        <p>기관명, 공간 종류, 면적, 희망 일정을 남겨 주세요. 3영업일 안에 연락드립니다.</p>
+      </div>
+      <div class="cta">
+        <a class="btn btn-point" href="07_문의.html">견적 문의</a>
+        <a class="btn btn-line" href="#">소개서 내려받기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f1"><strong style="color:var(--ink)">루시드스페이스</strong><a href="#">개인정보처리방침</a></div>
+    <div class="biz"><span>상호 디지트</span><span>대표 한기준</span><span>사업자등록번호 232-01-32125</span><span>통신판매업신고 제2022-서울마포-1835호</span></div>
+  </div>
+</footer>
+</body>
+</html>
