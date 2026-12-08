@@ -623,3 +623,18 @@ a.case{display:block;color:var(--ink);text-decoration:none}
 @media (max-width:760px){.tcards,.cases.four,.icol.two{grid-template-columns:1fr}.tcard .th{font-size:22px}}
 .kv dd,.flow p,.icol p,.notice p,.note2{text-wrap:pretty}
 @media (max-width:560px){.flow p{text-wrap:balance}}
+
+/* 12-08: 투어 카드 1장일 때, 연도별 실적 막대 */
+.tcards.one{grid-template-columns:1fr}.tcards.one .tph{aspect-ratio:21/9}
+.years{margin-top:72px}
+.years figcaption h3{font-size:22px;font-weight:300}.years figcaption p{margin-top:8px;color:var(--sub)}
+.years ol{list-style:none;margin-top:32px;border-top:1px solid var(--rule)}
+.years li{display:grid;grid-template-columns:120px 1fr 220px;align-items:center;gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.years .yy{font-size:20px;font-weight:300;display:flex;flex-direction:column;line-height:1.3}
+.years .yy small{font-size:15px;color:var(--sub)}
+.years .yb{height:10px;background:rgba(255,255,255,.06)}
+.years .yb i{display:block;height:100%;background:var(--brass);transform-origin:left;transition:filter .3s}
+.years li:hover .yb i{filter:brightness(1.25)}
+.years .yn{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.years .yn b{color:var(--ink);font-weight:400;margin-right:14px}
+@media (max-width:760px){.years li{grid-template-columns:1fr auto;gap:10px 16px}.years .yb{grid-column:1/-1;order:3}.years .yn{text-align:right}}
