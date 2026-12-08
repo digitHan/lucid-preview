@@ -638,3 +638,20 @@ a.case{display:block;color:var(--ink);text-decoration:none}
 .years .yn{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .years .yn b{color:var(--ink);font-weight:400;margin-right:14px}
 @media (max-width:760px){.years li{grid-template-columns:1fr auto;gap:10px 16px}.years .yb{grid-column:1/-1;order:3}.years .yn{text-align:right}}
+/* 12-08 면적별 진행 기간(05) */
+.dur{margin-top:72px}
+.dur figcaption h3{font-size:22px;font-weight:300}.dur figcaption p{margin-top:8px;color:var(--sub);text-wrap:pretty}
+.dur .lg{display:flex;gap:28px;margin-top:20px}.dur .lg span{display:inline-flex;align-items:center;gap:10px;color:var(--ink)}
+.dur .lg i{display:inline-block;width:28px;height:10px}
+.dur .d1{background:var(--brass)}.dur .d2{background:rgba(236,235,231,.32)}
+.dur ol{list-style:none;margin-top:28px;border-top:1px solid var(--rule)}
+.dur li{display:grid;grid-template-columns:260px 1fr 250px;align-items:center;gap:28px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.dur .dz{display:flex;flex-direction:column;gap:4px}.dur .dz b{font-size:20px;font-weight:300;font-variant-numeric:tabular-nums}.dur .dz small{font-size:15px;color:var(--sub)}
+.dur .db{display:flex;height:10px;background:rgba(255,255,255,.06)}
+.dur .db i{display:block;height:100%;transition:filter .3s}.dur .db .d1{min-width:4px}
+.dur li:hover .db i{filter:brightness(1.25)}
+.dur .db.none{height:auto;background:none;color:var(--sub)}
+.dur .dn{display:flex;flex-direction:column;gap:4px;text-align:right;font-variant-numeric:tabular-nums}
+.dur .dn em{font-style:normal;color:var(--sub);margin-right:12px}
+@media (max-width:760px){.dur li{grid-template-columns:1fr auto;gap:12px 16px}.dur .db{grid-column:1/-1;order:3}.dur .db.none{display:none}}
+.kvh{margin-bottom:20px;font-size:15px;color:var(--sub)}
