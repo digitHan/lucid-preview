@@ -655,3 +655,34 @@ a.case{display:block;color:var(--ink);text-decoration:none}
 .dur .dn em{font-style:normal;color:var(--sub);margin-right:12px}
 @media (max-width:760px){.dur li{grid-template-columns:1fr auto;gap:12px 16px}.dur .db{grid-column:1/-1;order:3}.dur .db.none{display:none}}
 .kvh{margin-bottom:20px;font-size:15px;color:var(--sub)}
+/* 12-08 본부: 첫 화면 돌하우스 + 영화 같은 코드 모션(transform, opacity 만 움직임). 옛 .hero>img 줌과 세로 스캔선은 이 블록이 대신.
+   사진을 다 불러온 뒤(.hero.go) 열림이 시작됨. 자바스크립트가 없으면 가림막 없이 바로 보임 */
+.hero{background:#0d0c0c;isolation:isolate}
+.hero .hv{position:absolute;inset:-14px;will-change:transform}
+.hero .hk{position:absolute;inset:0;transform-origin:58% 46%;transform:scale(1.1)}
+.hero .hv picture,.hero .hv img{display:block;width:100%;height:100%}
+.hero .hv img{object-fit:cover;object-position:62% 50%}
+.hero .hb,.hero .curtain{display:none}
+.js .hero .hb{display:block;position:absolute;inset:0}
+.hero .hb img{filter:blur(16px) brightness(.55);transform:scale(1.04)}
+.js .hero .curtain{display:block;position:absolute;inset:0;z-index:1;background:#050505;pointer-events:none}
+.hero .vig{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 55% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%),radial-gradient(ellipse 62% 58% at 0% 100%,rgba(6,6,6,.62) 0%,rgba(6,6,6,.35) 55%,rgba(6,6,6,0) 100%)}
+.hero .sheen{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.hero .sheen::before{content:"";position:absolute;top:-60%;left:0;width:7vw;height:220%;background:linear-gradient(to right,rgba(255,238,210,0),rgba(255,238,210,.05) 40%,rgba(255,240,215,.2) 50%,rgba(255,238,210,.05) 60%,rgba(255,238,210,0));transform:translateX(-20vw) rotate(24deg);will-change:transform}
+.hero .grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+.hero::after,.hero::before{z-index:1}
+.js .hero h1,.js .hero .w>p,.js .hero .cta{animation:none;opacity:0}
+.hero.go .hk{animation:hkOpen 2.2s cubic-bezier(.2,.65,.2,1) both,hkDrift 18s ease-in-out 2.2s infinite}
+.hero.go .hb,.hero.go .curtain{animation:hbFade 2s cubic-bezier(.3,.6,.3,1) both}
+.hero.go .curtain{animation-duration:1.6s}
+.hero.go .sheen::before{animation:sheen 9s cubic-bezier(.45,0,.35,1) 2.4s infinite}
+.hero.go h1,.hero.go .w>p,.hero.go .cta{animation:heroUp .9s cubic-bezier(.2,.7,.2,1) .8s both}
+.hero.go .w>p{animation-delay:1.05s}.hero.go .cta{animation-delay:1.3s}
+.hero.off .hk,.hero.off .sheen::before,.hero.off .grain{animation-play-state:paused}
+@keyframes hkOpen{from{transform:scale(1.1)}to{transform:scale(1.03)}}
+@keyframes hkDrift{0%,100%{transform:scale(1.03) translate3d(0,0,0)}50%{transform:scale(1.09) translate3d(-1.6%,-.6%,0)}}
+@keyframes hbFade{from{opacity:1}to{opacity:0}}
+@keyframes sheen{0%{transform:translateX(-20vw) rotate(24deg)}55%,100%{transform:translateX(120vw) rotate(24deg)}}
+@keyframes grain{0%{transform:translate3d(0,0,0)}20%{transform:translate3d(-4%,3%,0)}40%{transform:translate3d(3%,-5%,0)}60%{transform:translate3d(-2%,4%,0)}80%{transform:translate3d(5%,1%,0)}100%{transform:translate3d(0,0,0)}}
+@media (max-width:760px){.hero .hv img{object-position:50% 0}.hero .sheen::before{width:14vw}}
+@media (prefers-reduced-motion:reduce){.hero .hk,.hero.go .hk,.hero.go .sheen::before,.hero .grain{animation:none}.hero .hk{transform:scale(1.03)}.js .hero .hb,.js .hero .curtain,.hero .sheen,.hero .grain{display:none}.js .hero h1,.js .hero .w>p,.js .hero .cta,.hero.go h1,.hero.go .w>p,.hero.go .cta{animation:none;opacity:1}}

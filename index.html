@@ -11,6 +11,9 @@
 <link rel="stylesheet" href="c360/lib/core/index.css">
 <link rel="stylesheet" href="c360/compare360.css">
 <script type="importmap">{ "imports": { "three": "./c360/lib/three/three.module.min.js", "@photo-sphere-viewer/core": "./c360/lib/core/index.module.js" } }</script>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" as="image" type="image/avif" href="img/v8/hero_doll_d.avif" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="img/v8/hero_doll_m.avif" media="(max-width:760px)" fetchpriority="high">
 <link rel="stylesheet" href="css/v8_dark.css">
 </head>
 <body>
@@ -35,8 +38,12 @@
 
 <main>
   <section class="hero">
-    <img src="img/v8/01_hero_office.jpg" alt="유리 회의실과 라운지가 있는 밝은 사무실" width="2560" height="1429" fetchpriority="high">
-    <span class="scan" aria-hidden="true"></span>
+    
+    <div class="hv" aria-hidden="false"><div class="hk">
+      <picture><source type="image/avif" media="(max-width:760px)" srcset="img/v8/hero_doll_m.avif"><source type="image/webp" media="(max-width:760px)" srcset="img/v8/hero_doll_m.webp"><source type="image/avif" srcset="img/v8/hero_doll_d.avif"><source type="image/webp" srcset="img/v8/hero_doll_d.webp"><img class="hi" src="img/v8/hero_doll_d.jpg" alt="책상, 회의실, 라운지가 놓인 사무실 한 층을 위에서 비스듬히 내려다본 3D 단면" width="2560" height="1429" fetchpriority="high" decoding="async"></picture>
+      <div class="hb" aria-hidden="true"><picture><source type="image/avif" media="(max-width:760px)" srcset="img/v8/hero_doll_m.avif"><source type="image/webp" media="(max-width:760px)" srcset="img/v8/hero_doll_m.webp"><source type="image/avif" srcset="img/v8/hero_doll_d.avif"><source type="image/webp" srcset="img/v8/hero_doll_d.webp"><img class="" src="img/v8/hero_doll_d.jpg" alt="" width="2560" height="1429"></picture></div>
+    </div></div>
+    <span class="sheen" aria-hidden="true"></span><span class="grain" aria-hidden="true"></span><span class="vig" aria-hidden="true"></span><span class="curtain" aria-hidden="true"></span>
     <div class="w">
       <h1>오프라인 공간을<br><span class="nb">디지털 기록으로 남깁니다</span></h1>
       <p><span class="ln">건물 안과 밖을 메타포트로 스캔해 3D 투어로 만듭니다.</span><span class="ln">보고서와 회의 자료에 링크로 붙여 쓰시면 됩니다.</span></p>
@@ -186,6 +193,18 @@
 (function(){var b=document.querySelector('.mbtn'),m=document.getElementById('mnav');if(!b||!m)return;
 b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);m.hidden=!o;document.querySelector('.top').classList.toggle('open',o)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){b.click();b.focus()}});})();
+</script>
+<script>
+/* 12-08 첫 화면 깊이감: 마우스 위치에 따라 사진이 최대 10px 따라 움직임. 마우스가 있는 기기만, 움직임 줄이기면 끔. 화면 밖이면 모든 모션 멈춤 */
+(function(){var h=document.querySelector('.hero'),v=h&&h.querySelector('.hv');if(!v)return;
+var im=v.querySelector('img.hi'),go=function(){h.classList.add('go')};if(im.complete&&im.naturalWidth)go();else{im.addEventListener('load',go);im.addEventListener('error',go);setTimeout(go,2500)}
+var rm=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){h.classList.toggle('off',!e[0].isIntersecting)}).observe(h);
+if(rm.matches||!fine.matches)return;
+var tx=0,ty=0,x=0,y=0,run=false;
+function step(){x+=(tx-x)*.06;y+=(ty-y)*.06;v.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0)';if(Math.abs(tx-x)>.05||Math.abs(ty-y)>.05)requestAnimationFrame(step);else run=false}
+h.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();tx=-((e.clientX-r.left)/r.width-.5)*20;ty=-((e.clientY-r.top)/r.height-.5)*12;if(!run){run=true;requestAnimationFrame(step)}});
+h.addEventListener('pointerleave',function(){tx=0;ty=0;if(!run){run=true;requestAnimationFrame(step)}});})();
 </script>
 <script type="module">
 import { mountCompare360 } from './c360/compare360.js';
