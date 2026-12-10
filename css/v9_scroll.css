@@ -70,3 +70,8 @@
 .sx canvas,.sx .rv,.sx .hint,.sx .bar,.sx .grain{display:none!important}
 .js .sx .sb,.js .sx .sc{display:none}
 }
+/* 12-10 총괄: 2, 3단계 글이 돌하우스와 겹쳐 덜 또렷함. 글 뒤에 가장자리가 흐린 어둠을 깔아 받침(상자 테두리 없음) */
+.sx .sb .card,.sx .sc .card{position:relative;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.sx .sb .card::before,.sx .sc .card::before{content:"";position:absolute;z-index:-1;left:-120px;right:-160px;top:-90px;bottom:-110px;pointer-events:none;background:radial-gradient(closest-side,rgba(11,11,11,.86) 0%,rgba(11,11,11,.72) 55%,rgba(11,11,11,0) 100%)}
+.sx .sb,.sx .sc{isolation:isolate}
+@media (max-width:760px){.sx .sb .card::before,.sx .sc .card::before{left:-40px;right:-40px;top:-70px;bottom:-60px}}
