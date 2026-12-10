@@ -1,0 +1,72 @@
+/* 12-10 비서실장(디지트 원문 "마우스 휠 내리면 저렇게 재생") : 스크롤로 재생되는 실제 스캔 첫 화면 샘플.
+   프레임은 디지트 라운지 메타포트 돌하우스를 헤드리스로 돌려 찍은 150장(_도구/scroll3d). 자바스크립트가 없거나 움직임 줄이기면 정지 사진 한 장 */
+.sx{position:relative;background:#0b0b0b}
+.js .sx{height:340vh}
+.sx .stk{position:relative;height:100vh;overflow:hidden}
+.js .sx .stk{position:sticky;top:0;height:100vh;height:100svh}
+.sx canvas,.sx .poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sx .poster{object-fit:cover;object-position:62% 50%}
+.js .sx .poster{opacity:0;transition:opacity .4s}
+.js .sx.nojs3d .poster{opacity:1}
+.sx canvas{opacity:0}
+.sx.go canvas{opacity:1}
+.sx .vig{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 62% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 100%),linear-gradient(to right,rgba(11,11,11,.92) 0%,rgba(11,11,11,.8) 26%,rgba(11,11,11,.35) 44%,rgba(11,11,11,0) 58%)}
+.sx .grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+/* 열림: 황동 선 하나가 위에서 아래로 지나가며 스캔 화면을 드러냄 */
+.sx .rv{position:absolute;inset:0;z-index:1;pointer-events:none;background:#0b0b0b;transform-origin:50% 100%}
+.sx .rv::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--brass);box-shadow:0 0 18px rgba(181,154,107,.5)}
+.sx .rv{display:none}
+.js .sx .rv{display:block}
+.sx.go .rv{animation:sxRv 1.6s cubic-bezier(.6,0,.25,1) .1s both}
+@keyframes sxRv{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+/* 글 단계 */
+.sx .st{position:absolute;z-index:2;left:0;right:0}
+.sx .sa{bottom:0}
+.sx .sa .w{padding-bottom:96px}
+.sx h1{font-size:72px;line-height:1.18;font-weight:300;letter-spacing:-.01em;max-width:12em}
+.sx .sa p{margin-top:24px;font-size:19px;color:#d6d4cf;max-width:30em}
+.sx .sa p .ln{display:block}
+.sx .cta{display:flex;gap:12px;margin-top:40px}
+.sx .sb,.sx .sc{bottom:0}
+.sx .sb .w,.sx .sc .w{padding-bottom:96px}
+.sx .card{max-width:440px;padding-left:24px;border-left:1px solid rgba(181,154,107,.7)}
+.sx .card .k{font-size:15px;letter-spacing:.08em;color:var(--brass)}
+.sx .card h2{margin-top:14px;font-size:36px;line-height:1.3;font-weight:300}
+.sx .card p{margin-top:16px;font-size:17px;line-height:1.65;color:#d6d4cf}
+.sx .card dl{display:flex;gap:40px;margin-top:20px}
+.sx .card dd{font-size:44px;font-weight:300;line-height:1.1}
+.sx .card dd small{font-size:20px;margin-left:4px;color:#d6d4cf}
+.sx .card dt{margin-top:8px;font-size:15px;color:#b9b6af}
+.js .sx .sb,.js .sx .sc{opacity:0;visibility:hidden}
+.sx .st{transition:opacity .25s linear,visibility .25s}
+.sx .st.on{opacity:1;visibility:visible}
+.js .sx .sa.off{opacity:0;visibility:hidden}
+/* 아래로 안내와 진행 선 */
+.sx .hint{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:10px;font-size:15px;color:#b9b6af}
+.js .sx .hint{display:flex}
+.sx .hint i{display:block;width:1px;height:36px;background:linear-gradient(var(--brass),var(--brass)) 0 0/1px 40% no-repeat,rgba(255,255,255,.18);animation:sxHint 1.8s ease-in-out infinite}
+@keyframes sxHint{from{background-position:0 -40%}to{background-position:0 140%}}
+.sx .hint.off{opacity:0;transition:opacity .3s}
+.sx .bar{position:absolute;z-index:2;left:0;bottom:0;height:1px;width:100%;background:var(--brass);transform:scaleX(0);transform-origin:0 50%;display:none}
+.js .sx .bar{display:block}
+@media (max-width:1100px){.sx h1{font-size:60px}}
+@media (max-width:900px){.sx h1{font-size:48px}.sx .card h2{font-size:30px}}
+@media (max-width:760px){
+.js .sx{height:300vh}
+.sx .sa .w{padding-bottom:40px}
+.sx h1{font-size:34px;line-height:1.25}.sx .sa p{font-size:16px;margin-top:16px;max-width:none}
+.sx .cta{flex-direction:column;margin-top:28px}
+.sx .vig{background:linear-gradient(to top,rgba(11,11,11,.95) 0%,rgba(11,11,11,.8) 40%,rgba(11,11,11,0) 66%)}
+.sx .sb .w,.sx .sc .w{padding-bottom:40px}
+.sx .card h2{font-size:26px}.sx .card p{font-size:16px}
+.sx .card dl{gap:28px}.sx .card dd{font-size:34px}.sx .card dd small{font-size:17px}
+.sx .hint{display:none!important}
+.sx .poster{object-position:50% 40%}
+}
+@media (prefers-reduced-motion:reduce){
+.js .sx{height:auto}
+.js .sx .stk{position:relative}
+.js .sx .poster{opacity:1}
+.sx canvas,.sx .rv,.sx .hint,.sx .bar,.sx .grain{display:none!important}
+.js .sx .sb,.js .sx .sc{display:none}
+}
