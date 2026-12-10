@@ -1,0 +1,50 @@
+/* 12-10 총괄 v10 시험: 점구름 느낌 스크롤 첫 화면. v9_scroll.css 위에 덧씀 */
+.px .vig{background:linear-gradient(to right,rgba(11,11,11,.9) 0%,rgba(11,11,11,.7) 24%,rgba(11,11,11,0) 46%),linear-gradient(to top,rgba(11,11,11,.92) 0%,rgba(11,11,11,.6) 18%,rgba(11,11,11,0) 34%)}
+.px .grain{display:none}
+.px .sa .w{padding-bottom:132px}
+/* 위 계기판: 사이트에 있는 실제 값만 */
+.px .gauge{position:absolute;z-index:2;left:0;right:0;top:112px}
+.px .gauge ul{display:flex;gap:56px;list-style:none;margin:0;padding:0}
+.px .gauge li{display:flex;flex-direction:column;gap:6px;padding-left:16px;border-left:1px solid rgba(181,154,107,.6)}
+.px .gauge .nu{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
+.px .gauge b{font-size:40px;line-height:1.1;font-weight:300;letter-spacing:-.01em}
+.px .gauge small{font-size:17px;color:#d6d4cf}
+.px .gauge .lb{font-size:15px;color:#b9b6af}
+/* 아래 막대: 스크롤 = 3D 모델이 만들어지는 정도 */
+.px .gen{position:absolute;z-index:3;left:0;right:0;bottom:0}
+.px .gen .w{padding-bottom:26px}
+.px .gen .row{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;letter-spacing:.06em;color:#d6d4cf;margin-bottom:12px}
+.px .gen .gp{font-variant-numeric:tabular-nums;color:var(--brass)}
+.px .gen .gb{display:block;height:2px;background:rgba(255,255,255,.16);overflow:hidden}
+.px .gen .gb b{display:block;height:100%;background:var(--brass);transform:scaleX(0);transform-origin:0 50%}
+.px.done .gen .gl{color:var(--brass)}
+/* 다 차면 3단계 */
+.px .sd{bottom:0}
+.px .sd{display:none}
+.js .px .sd{display:block;opacity:0;visibility:hidden}
+.js .px .sd.on{opacity:1;visibility:visible}
+.px .sd .w{padding-bottom:92px}
+.px .sd ol{display:flex;gap:40px;list-style:none;margin:0;padding:0;max-width:880px}
+.px .sd li{flex:1;display:flex;gap:14px;padding-top:16px;border-top:1px solid rgba(181,154,107,.7);opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.px .sd li.on{opacity:1;transform:none}
+.px .sd .pg{color:var(--brass);width:30px;height:30px;margin-top:2px}
+.px .sd b{display:block;font-size:24px;font-weight:300;line-height:1.3}
+.px .sd span{display:block;margin-top:6px;font-size:15px;line-height:1.55;color:#d6d4cf}
+@media (max-width:900px){.px .gauge ul{gap:36px}.px .gauge b{font-size:34px}.px .sd ol{gap:24px}}
+@media (max-width:760px){
+.px .gauge{top:84px}
+.px .gauge ul{gap:14px;justify-content:space-between}
+.px .gauge li{padding-left:10px;min-width:0}
+.px .gauge b{font-size:26px}.px .gauge small{font-size:15px}
+.px .vig{background:linear-gradient(to top,rgba(11,11,11,.96) 0%,rgba(11,11,11,.82) 34%,rgba(11,11,11,0) 62%)}
+.px .sa .w{padding-bottom:84px}
+.px .sd .w{padding-bottom:64px}
+.px .sd ol{flex-direction:column;gap:12px}
+.px .sd li{padding-top:12px}
+.px .sd b{font-size:20px}
+.px .gen .w{padding-bottom:20px}
+}
+@media (prefers-reduced-motion:reduce){
+.px .gen,.js .px .sd{display:none!important}
+.px .sa .w{padding-bottom:64px}
+}
