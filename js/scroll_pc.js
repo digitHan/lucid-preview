@@ -6,7 +6,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var cv=sx.querySelector('canvas'),ctx=cv.getContext('2d');if(!ctx){sx.classList.add('nojs3d');return}
 var N=+sx.dataset.n,base=sx.dataset.src,small=(innerWidth*Math.min(devicePixelRatio||1,2))<1100||(navigator.connection&&navigator.connection.saveData);
 var dir=base+(small?'m/':'d/'),imgs=new Array(N),ok=new Array(N);
-var sa=sx.querySelector('.sa'),sd=sx.querySelector('.sd'),lis=sd.querySelectorAll('li'),nums=sx.querySelectorAll('.gauge b'),gb=sx.querySelector('.gb b'),gp=sx.querySelector('.gp'),gl=sx.querySelector('.gl'),lastPct=-1,lastDone=-1;
+var sa=sx.querySelector('.sa'),sd=sx.querySelector('.sd'),lis=sd.querySelectorAll('li'),nums=sx.querySelectorAll('.gauge b[data-to]'),gb=sx.querySelector('.gb b'),gp=sx.querySelector('.gp'),gl=sx.querySelector('.gl'),lastPct=-1,lastDone=-1;
 var SPAN=0.7; /* 스크롤 0~70% 에서 모델이 만들어지고, 그 뒤 3단계 */
 function nm(i){return dir+('00'+i).slice(-3)+'.webp'}
 function load(i){if(imgs[i])return Promise.resolve();var im=new Image();imgs[i]=im;im.decoding='async';im.src=nm(i);
@@ -34,7 +34,8 @@ function tick(){p=prog();qq=Math.min(1,p/SPAN);tgt=qq*(N-1);cur+=(tgt-cur)*0.2;i
   var pct=Math.round(qq*100);
   if(pct!==lastPct){lastPct=pct;gp.textContent=pct+'%';gb.style.transform='scaleX('+qq.toFixed(4)+')';
     var e=Math.min(1,qq/0.85);e=1-Math.pow(1-e,3);for(var k=0;k<nums.length;k++)nums[k].textContent=fmt(+nums[k].dataset.to*e);
-    var done=qq>=1;if((done?1:0)!==lastDone){lastDone=done?1:0;gl.textContent=done?'3D 모델 완성':'3D 모델 만드는 중';sx.classList.toggle('done',done)}}
+  }
+  var done=qq>=0.995;if((done?1:0)!==lastDone){lastDone=done?1:0;gl.textContent=done?'3D 모델 완성':'3D 모델 만드는 중';sx.classList.toggle('done',done)}
   sd.classList.toggle('on',p>=SPAN+0.02);
   for(var m=0;m<lis.length;m++)lis[m].classList.toggle('on',p>=SPAN+0.04+m*0.075);
   if(vis)requestAnimationFrame(tick);else run=0}
