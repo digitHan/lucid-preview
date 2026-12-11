@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공간 3D 투어 견적 | 루시드스페이스</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="메타포트로 공간을 스캔해 링크 하나로 보여 드립니다. 면적과 일정만 남기시면 3영업일 안에 견적을 보내 드립니다.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/v8_dark.css">
+<script src="js/lucid_track.js"></script>
+<style>
+body{word-break:keep-all}
+.lp-num{display:flex;gap:48px;flex-wrap:wrap;margin:28px 0 0}
+.lp-num b{display:block;font-size:clamp(32px,5vw,52px);font-weight:300;letter-spacing:-.02em}
+.lp-num span{font-size:14px;opacity:.7}
+.lp-3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:32px}
+.lp-3 img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .5s,filter .5s}
+.lp-3 figure{margin:0;overflow:hidden}
+.lp-3 figure:hover img{transform:scale(1.04);filter:brightness(1.08)}
+.lp-3 h3{margin:16px 0 6px;font-size:18px;font-weight:500}
+.lp-3 p{margin:0;font-size:15px;opacity:.75;line-height:1.6}
+.lp-case{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px}
+.lp-form{max-width:640px}
+.phero p{max-width:100%;overflow-wrap:anywhere}
+@media (max-width:760px){.lp-3{grid-template-columns:1fr}.lp-num{gap:16px 24px}.lp-num b{font-size:28px}.lp-num span{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <a class="nm" href="./"><img class="logo" src="img/logo_lucidspace.svg" alt="루시드스페이스" width="69" height="40"></a>
+  </div>
+</header>
+
+<main>
+  <section class="phero">
+    <img src="img/v8/01_hero_office.jpg" alt="" width="2560" height="1429">
+    <div class="w">
+      <p class="crumb">메타포트 3D 투어</p>
+      <h1 id="lp_h"><span class="ln">현장에 안 가도</span><span class="ln">걸어 보는 공간</span></h1>
+      <p id="lp_s">링크를 열면 휴대폰과 PC 브라우저에서 앱 설치 없이 3D 투어가 열립니다. 보고서와 회의 자료에 링크로 붙이거나 홈페이지에 넣어 씁니다.</p>
+      <div class="lp-num">
+        <div><b>153</b><span>건 촬영 프로젝트</span></div>
+        <div><b>996,415</b><span>m² 촬영 면적</span></div>
+        <div><b>3영업일</b><span>안에 견적 회신</span></div>
+      </div>
+      <p style="margin-top:28px"><a class="btn k" href="#ask">무료 견적 문의</a></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="w">
+      <h2>3D 투어 활용방안</h2>
+      <div class="lp-3">
+        <figure><img src="img/v8/f1_record.jpg" alt="" loading="lazy"><h3>공사 기록</h3><p>공사 전후를 나란히 비교해 준공 기록을 남깁니다.</p></figure>
+        <figure><img src="img/v8/f6_sales.jpg" alt="" loading="lazy"><h3>분양과 임대</h3><p>호실별 공실 표시와 투어 안 상담 신청으로 안내합니다.</p></figure>
+        <figure><img src="img/v8/s3_public.jpg" alt="" loading="lazy"><h3>공공 기록</h3><p>스캔과 뷰어를 한 계약으로 묶고, 완료계와 결과보고서까지 준비합니다.</p></figure>
+      </div>
+      <div class="lp-case">
+        <a class="lk" href="https://my.matterport.com/show/?m=fg6rRbkqEQV&amp;play=1&amp;qs=1" target="_blank" rel="noopener">실제 스캔 투어 열어 보기</a>
+        <a class="lk" href="https://my.matterport.com/show/?m=NYSrwGTthTX&amp;play=1&amp;qs=1" target="_blank" rel="noopener">제네시스 G80 전시</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="ask">
+    <div class="w">
+      <h2>면적과 일정만 알려 주세요</h2>
+      <p>정해진 것이 적어도 괜찮습니다. 3영업일 안에 견적을 보내 드립니다.</p>
+      <form class="qf lp-form" id="qf" novalidate>
+        <div class="g2">
+          <label><span>이름 <em>필수</em></span><input type="text" id="i_name" autocomplete="name" required></label>
+          <label><span>회사명 또는 기관명 <em>필수</em></span><input type="text" id="i_org" autocomplete="organization" required></label>
+          <label><span>이메일 <em>필수</em></span><input type="email" id="i_email" autocomplete="email" placeholder="견적서를 받을 주소" required></label>
+          <label><span>공간과 면적 <em>필수</em></span><input type="text" id="i_type" placeholder="예: 사무실 약 1,000m²"></label>
+        </div>
+        <div class="hp" aria-hidden="true"><input type="text" id="i_site" tabindex="-1" autocomplete="off"></div>
+        <div class="agree">
+          <label class="ck1"><input type="checkbox" id="i_agree" required><span>개인정보 수집과 이용에 동의합니다 <em>필수</em></span></label>
+          <button type="button" class="pv" aria-expanded="false" aria-controls="pvd">내용 보기</button><div id="pvd" hidden><p>수집 항목: 이름, 회사명 또는 기관명, 이메일, 공간과 면적, 들어오신 경로(광고 이름)<br>목적: 문의에 답하고, 어떤 광고로 문의가 왔는지 세는 데 씁니다<br>보관 위치: 디지트 업무 메일과 구글 시트(접수 기록)<br>보관 기간: 답변 후 1년이 지나면 지웁니다<br>동의하지 않으셔도 되지만, 그러면 답변을 드릴 수 없습니다.<br>이 사이트는 방문 통계와 광고 성과 측정을 위해 메타 픽셀과 구글 애널리틱스를 씁니다. 자세한 내용은 <a href="09_개인정보처리방침.html">개인정보 처리방침</a>에 있습니다.</p></div>
+        </div>
+        <p class="ferr" id="ferr" role="alert"></p>
+        <button class="btn k" type="submit" id="fsend">무료 견적 문의</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="biz"><span>상호 디지트</span> <span>대표 한기준</span> <span>사업자등록번호 232-01-32125</span> <span>통신판매업신고 제2026-안양동안-1056호</span> <a href="09_개인정보처리방침.html">개인정보 처리방침</a></div>
+  </div>
+</footer>
+<script src="js/lucid_send.js"></script>
+<script>
+/* 광고 이름(utm_content)에 맞춰. 12-12 lucid_t1~t4 는 타겟별 임시 문구, 5-4 확정본 오면 바꿈. 머리말과 큰 문구를 바꾼다. [머리말, 첫 줄, 둘째 줄, 설명]. 소재 문구 출처: 5-4 01_소재/08_루시드_샘플_1212/05_광고문구_3종.md (12-12 c1~c10) */
+(function(){var c=(new URLSearchParams(location.search).get('utm_content')||'').toLowerCase();
+var H={
+lucid_t1:['자산 관리','보유 건물과 공간을','3D 기록으로 한곳에','사옥, 연수원, 임대 자산을 한 번 스캔해 두면 현장에 가지 않고 상태와 배치를 확인합니다. 링크로 담당자끼리 공유합니다.'],
+lucid_t2:['매장 운영','매장을 그대로','3D 투어로 남깁니다','오픈 때 매장 연출을 그대로 기록해 다른 지점 세팅과 본사 점검에 씁니다. 앱 없이 링크로 열립니다.'],
+lucid_t3:['공사 관리','공정마다 스캔해','현장을 기록합니다','공사 전후와 공정별 상태를 같은 자리, 같은 방향에서 비교합니다. 마감 전 상태를 기록으로 남깁니다.'],
+lucid_t4:['공공기관과 박물관','전시와 시설을','3D 투어로 공개합니다','스캔과 뷰어를 한 계약으로 묶고, 완료계와 결과보고서까지 준비합니다. 관람 일정과 겹치지 않게 촬영 시간을 협의합니다.'],
+lucid_c1:['메타포트 3D 투어','촬영 프로젝트 153건','996,415m² 스캔','한 번 스캔으로 3D 모델과 평면도, 3D 투어가 함께 나옵니다. 링크로 공유하면 앱 없이 열립니다.'],
+lucid_c2:['3D 투어 활용방안','공사 기록부터','홍보와 아카이브까지','한 번 스캔한 공간을 현장 기록과 홍보에 같이 씁니다. 필요한 사람에게만 공개할 수도 있습니다.'],
+lucid_c4:['공사 전후 비교','공사 전과 후를','같은 자리에서','공사 전과 뒤에 한 번씩 스캔하고, 두 360 화면을 함께 돌립니다. 가운데 손잡이를 좌우로 끌어 달라진 곳을 찾습니다.'],
+lucid_c5:['호실별 공실 표시','임대 가능 호실을','평면도에 색으로','표시된 호실을 누르면 그 호실의 3D 투어가 열립니다. 투어를 보던 화면에서 상담을 신청하고 방문 날짜를 고를 수 있습니다.'],
+lucid_c6:['공공 용역 패키지','스캔과 뷰어를','한 계약으로','견적서, 착수계, 완료계 등 기관이 요구하는 서류와 결과보고서를 준비합니다. 박물관은 관람 일정과 겹치지 않게 촬영 시간을 협의합니다.'],
+lucid_c7:['보고서에 붙이는 투어','앱 설치 없이','링크 하나로 열립니다','받는 쪽은 휴대폰과 PC 브라우저에서 바로 엽니다. 투어마다 공개, 링크로만, 비밀번호, 비공개 가운데 하나를 고릅니다.'],
+lucid_c8:['제작 기간','촬영 뒤 3영업일,','3D 투어 완성','300m² 이하 공간은 촬영에 2~3시간이 걸립니다. 1,000m² 이하 공간은 촬영 뒤 3영업일 안에 3D 투어를 완성합니다.'],
+lucid_c9:['드론 촬영','외관과 주변 대지는','드론으로 함께','건물 안과 외관은 메타포트로 스캔해 3D 투어로 만들고, 드론으로 찍은 장면은 투어 옆에 둡니다.'],
+lucid_c10:['평면도와 길이 측정','두 점을 찍으면','참고 치수가 나옵니다','평면도 보기로 위에서 내려다본 층 평면과 방 배치를 확인합니다. 모든 투어에 기본으로 들어가며, 치수는 참고용입니다.']
+};H=H[c]||H[(c.match(/^lucid_t\d+/)||[''])[0]]||H[(c.match(/^lucid_c\d+/)||[''])[0]];
+if(!H)return;document.querySelector('.phero .crumb').textContent=H[0];document.getElementById('lp_h').innerHTML='<span class="ln">'+H[1]+'</span><span class="ln">'+H[2]+'</span>';document.getElementById('lp_s').textContent=H[3];if(c==='lucid_c1'){var n=document.querySelectorAll('.lp-num>div');n[0].hidden=n[1].hidden=true}})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},f=$('qf'),err=$('ferr'),btn=$('fsend');
+var pv=document.querySelector('.pv');pv.addEventListener('click',function(){var o=pv.getAttribute('aria-expanded')!=='true';pv.setAttribute('aria-expanded',o);$('pvd').hidden=!o});
+f.addEventListener('submit',async function(e){
+  e.preventDefault();err.textContent='';
+  var miss=[['i_name','이름'],['i_org','회사명 또는 기관명'],['i_email','이메일'],['i_type','공간과 면적']].filter(function(x){return !$(x[0]).value.trim()});
+  if(miss.length){err.textContent=miss.map(function(x){return x[1]}).join(', ')+' 칸을 채워 주세요.';$(miss[0][0]).focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('i_email').value.trim())){err.textContent='이메일 주소를 다시 확인해 주세요.';$('i_email').focus();return}
+  if(!$('i_agree').checked){err.textContent='개인정보 수집과 이용에 동의해 주세요.';$('i_agree').focus();return}
+  var fields=[['이름',$('i_name').value],['기관명',$('i_org').value],['이메일',$('i_email').value],['공간과 면적',$('i_type').value],['문의 쪽','광고 랜딩'],['개인정보 동의','동의함']].concat(window.LucidTrack?LucidTrack.fields():[]);
+  btn.disabled=true;btn.textContent='보내는 중';
+  try{
+    var r=await LucidSend.send({form:'lucid',subject:'[루시드스페이스 광고 문의] '+$('i_org').value.trim(),email:$('i_email').value.trim(),name:$('i_name').value.trim(),fields:fields,hp:$('i_site').value});
+    if(!(r&&r.ok))throw new Error('보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.');
+    try{sessionStorage.setItem('lucid_sent','1')}catch(x){}location.href='07_%EB%AC%B8%EC%9D%98%EC%99%84%EB%A3%8C.html';
+  }catch(x){err.textContent=x.message;btn.disabled=false;btn.textContent='무료 견적 문의'}
+});
+})();
+</script>
+</body>
+</html>
