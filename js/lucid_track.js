@@ -1,7 +1,7 @@
 /* 루시드스페이스 유입 기록과 전환 표시 (2026-12-12 외주 방)
    1) 광고 주소의 utm 값, fbclid 유무, 처음 들어온 쪽, 이전 사이트를 이 탭 안(sessionStorage)에만 적어 두고 문의 폼이 같이 보낸다.
    2) PIXEL_ID, GA_ID 가 비어 있으면 아무 외부 코드도 불러오지 않는다.
-      12-12 디지트 지시로 켬. 개인정보 처리방침 09_개인정보처리방침.html 과 같이 배포. */
+      12-12 디지트 지시로 켬. 개인정보 처리방침 privacy.html 과 같이 배포. */
 (function(){
   var PIXEL_ID = "1636847474217078";   /* 메타 데이터 세트 lucidspace-pixel (12-12 켬, 광고 계정 510519855684356 연결) */
   var GA_ID = "G-Q0EVKYQQN9";      /* GA4 속성 lucidspace.xyz, 스트림 lucidspace web (12-12 켬) */
