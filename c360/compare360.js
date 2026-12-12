@@ -39,9 +39,29 @@ export function mountCompare360(host, opt) {
 
   const handle = q('.c360-handle');
   let cut = 50, dragging = false;
-  const used = () => host.classList.add('c360-used');
+  let introOn = false;
+  const used = () => { if (introOn) { introOn = false; setCut(o.start); } host.classList.add('c360-used'); };
   const setCut = v => { cut = Math.max(0, Math.min(100, v)); host.style.setProperty('--c360-cut', cut + '%'); handle.setAttribute('aria-valuenow', Math.round(cut)); };
-  setCut(o.start);
+  const motionOk = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  setCut(o.intro && motionOk ? 100 : o.start);
+
+  // 처음 한 번: 공사 전 전체 화면 > 비교선이 왼쪽 끝까지 쓸며 공사 후로 바뀜 > 가운데로 돌아와 멈춤. 손대면 바로 멈춘다.
+  if (o.intro && motionOk && 'IntersectionObserver' in window) {
+    const ready = v => new Promise(r => (v.state && v.state.ready) ? r() : v.addEventListener('ready', r, { once: true }));
+    const seen = new Promise(r => { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); r(); } }, { threshold: 0.55 }); io.observe(host); });
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const tween = (a, b, ms) => new Promise(r => { const t0 = performance.now(); const f = now => { if (!introOn) return r(); const k = Math.min(1, (now - t0) / ms); setCut(a + (b - a) * ease(k)); k < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); });
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    introOn = true;
+    Promise.all([ready(before), ready(after), seen]).then(async () => {
+      if (!introOn) return;
+      await wait(700); if (!introOn) return;
+      await tween(100, 0, 1600); if (!introOn) return;
+      await wait(500); if (!introOn) return;
+      await tween(0, o.start, 1100);
+      introOn = false;
+    });
+  }
 
   const near = e => { const r = host.getBoundingClientRect(); return Math.abs(e.clientX - (r.left + r.width * cut / 100)) < 24; };
   host.addEventListener('pointerdown', e => { used(); if (near(e)) { dragging = true; e.stopPropagation(); e.preventDefault(); host.setPointerCapture(e.pointerId); handle.focus({ preventScroll: true }); } }, true);
