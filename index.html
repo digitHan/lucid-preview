@@ -11,9 +11,10 @@
 <link rel="stylesheet" href="c360/compare360.css">
 <script type="importmap">{ "imports": { "three": "./c360/lib/three/three.module.min.js", "@photo-sphere-viewer/core": "./c360/lib/core/index.module.js" } }</script>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preload" as="image" href="img/v9/s3d/poster.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/v11/hero_lounge.jpg" imagesrcset="img/v11/hero_lounge_1600.jpg 1600w, img/v11/hero_lounge.jpg 2560w" imagesizes="100vw" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/v11/hero_lounge_m.jpg" media="(max-width:760px)" fetchpriority="high">
 <link rel="stylesheet" href="css/v8_dark.css">
-<link rel="stylesheet" href="css/v9_scroll.css">
+<link rel="stylesheet" href="css/v11_hero.css">
 <script src="js/lucid_track.js"></script>
 </head>
 <body>
@@ -37,32 +38,20 @@
 </header>
 
 <main>
-  <section class="sx" data-n="150" data-src="img/v9/s3d/" aria-label="첫 화면">
-    
-    <div class="stk">
-      <img class="poster" src="img/v9/s3d/poster.jpg" alt="책상, 회의 탁자, 소파가 놓인 사무실 한 층을 메타포트로 스캔한 3D 모델을 위에서 비스듬히 본 모습" width="1600" height="900" fetchpriority="high" decoding="async">
-      <canvas aria-hidden="true"></canvas>
-      <span class="grain" aria-hidden="true"></span><span class="vig" aria-hidden="true"></span><span class="rv" aria-hidden="true"></span>
-      <div class="st sa"><div class="w">
-        <h1>오프라인 공간을<br><span class="nb">디지털 기록으로 남깁니다</span></h1>
-        <p><span class="ln">건물 안과 밖을 메타포트로 스캔해 3D 투어로 만듭니다.</span><span class="ln">보고서와 회의 자료에 링크로 붙여 쓰시면 됩니다.</span></p>
-        <div class="cta">
-          <a class="btn k" href="07_문의.html">견적 문의</a>
-          <a class="btn l" href="08_투어체험.html">투어 열어 보기</a>
-        </div>
-      </div></div>
-      <div class="st sb"><div class="w"><div class="card">
-        <span class="k">한 번 스캔으로</span>
-        <h2>평면도와 3D 모델,<br>투어가 함께 나옵니다</h2>
-        <p><span class="nb">위에서 보고, 돌려 보고,</span> <span class="nb">걸어 들어갑니다.</span></p>
-      </div></div></div>
-      <div class="st sc"><div class="w"><div class="card">
-        <span class="k">지금 보신 장면은 실제 스캔입니다</span>
-        <p>저희 공간을 메타포트로 스캔한 모델입니다.</p>
-        <dl><div><dd>153<small>건</small></dd><dt>촬영 프로젝트</dt></div><div><dd>996,415<small>m²</small></dd><dt>촬영 면적</dt></div></dl>
-      </div></div></div>
-      <div class="hint" aria-hidden="true">아래로 내려 보세요<i></i></div>
-      <span class="bar" aria-hidden="true"></span>
+  <section class="hx" aria-label="첫 화면">
+    <picture>
+      <source media="(max-width:760px)" srcset="img/v11/hero_lounge_m.jpg">
+      <img class="bg" src="img/v11/hero_lounge.jpg" srcset="img/v11/hero_lounge_1600.jpg 1600w, img/v11/hero_lounge.jpg 2560w" sizes="100vw" alt="큰 유리창으로 늦은 오후 햇빛이 들어오는 오크 루버 벽의 라운지" width="2560" height="1429" fetchpriority="high" decoding="async">
+    </picture>
+    <span class="sh" aria-hidden="true"></span>
+    <div class="w tx">
+      <h1>오프라인 공간을<br><span class="nb">디지털 기록으로 남깁니다</span></h1>
+      <p><span class="ln">건물 안과 밖을 메타포트로 스캔해 3D 투어로 만듭니다.</span><span class="ln">보고서와 회의 자료에 링크로 붙여 쓰시면 됩니다.</span></p>
+      <div class="cta">
+        <a class="btn k" href="07_문의.html">견적 문의</a>
+        <a class="btn l" href="files/lucidspace_brochure.pdf" download="루시드스페이스_회사소개서.pdf" data-brochure="hero">회사소개서 받기</a>
+      </div>
+      <a class="lk tour" href="08_투어체험.html">투어 열어 보기</a>
     </div>
   </section>
 
@@ -188,7 +177,7 @@
       <div class="cta">
         <a class="btn k" href="07_문의.html">견적 문의</a>
         
-        <a class="btn l" href="07_문의.html#brochure">소개서 받기</a>
+        <a class="btn l" href="files/lucidspace_brochure.pdf" download="루시드스페이스_회사소개서.pdf" data-brochure="ask">회사소개서 받기</a>
       </div>
     </div>
   </section>
@@ -206,7 +195,6 @@
 b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);m.hidden=!o;document.querySelector('.top').classList.toggle('open',o)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){b.click();b.focus()}});})();
 </script>
-<script src="js/scroll3d.js" defer></script>
 <script type="module">
 import { mountCompare360 } from './c360/compare360.js';
 mountCompare360(document.getElementById('c360home'), { before: 'c360/img/before_360.jpg', after: 'c360/img/after_360.jpg', hint: '끌어서 돌리고 선을 끌어 비교합니다' });

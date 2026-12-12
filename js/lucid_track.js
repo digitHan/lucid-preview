@@ -52,5 +52,13 @@
     if (window.fbq) fbq("track", "Lead", { content_name: "lucid_inquiry" });
     if (window.gtag) gtag("event", "generate_lead", { campaign: o.utm_campaign || "" });
   }
+  /* 회사소개서 받기 버튼 (data-brochure = 놓인 자리) */
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest("a[data-brochure]") : null;
+    if (!a) return;
+    var o = read() || {};
+    if (window.gtag) gtag("event", "brochure_download", { placement: a.getAttribute("data-brochure"), file_name: "lucidspace_brochure.pdf", campaign: o.utm_campaign || "" });
+    if (window.fbq) fbq("trackCustom", "BrochureDownload", { placement: a.getAttribute("data-brochure") });
+  });
   window.LucidTrack = { fields: fields, lead: lead };
 })();
