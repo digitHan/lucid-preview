@@ -3,3 +3,9 @@
 .rows .dz img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity 1.1s ease,transform .45s ease,filter .45s ease}
 .rows .dz img.on{opacity:1}
 @media (max-width:1100px){.rows .dz{display:none}}
+/* 체류 히트맵: 위에서 본 평면도가 앞으로 눕듯 기울며 사라지고, 같은 격자가 깔린 3D 장면이 살짝 당겨지며 들어온다 */
+.rows .dz.tilt{perspective:700px}
+.rows .dz.tilt img{transition:opacity 1.1s ease,transform 1.5s cubic-bezier(.55,.05,.25,1),filter .45s ease}
+.rows .dz.tilt img:first-child{transform-origin:50% 75%}
+.rows .dz.tilt img:first-child:not(.on){transform:rotateX(58deg) scale(1.3) translateY(6%)}
+.rows .dz.tilt img:last-child:not(.on){transform:scale(1.14) translateY(-3%)}
