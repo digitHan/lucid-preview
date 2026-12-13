@@ -23,4 +23,4 @@
 .scr .dz.tilt img:last-of-type:not(.on){transform:scale(1.14) translateY(-3%)}
 
 /* 히트맵 비교판 (12-13). 장면 그림이 바뀌어도 같은 자리에 고정. 장면에는 비교판을 그리지 않는다 */
-.dz .hp{position:absolute;left:2.444%;top:52%;width:40%;aspect-ratio:360/262;background:url(../img/v12/f4_heat_panel.webp) 0 0/100% 100% no-repeat;z-index:2;pointer-events:none}
+.dz .heatbox{position:absolute;left:2.444%;top:52%;width:40%;aspect-ratio:360/262;background:url(../img/v12/f4_heat_panel.webp) 0 0/100% 100% no-repeat;z-index:2;pointer-events:none}
