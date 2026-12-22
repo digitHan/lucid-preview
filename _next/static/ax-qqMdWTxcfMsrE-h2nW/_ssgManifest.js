@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fspaces","\u002Fspaces\u002F[slug]","\u002Fspaces\u002Finterest"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
