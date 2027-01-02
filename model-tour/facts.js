@@ -2,10 +2,15 @@
 (function () {
   var C = window.MT, all = function (q, f) { Array.prototype.forEach.call(document.querySelectorAll(q), f); }, real = C.live.indexOf(location.hostname) >= 0;
   C.onSale = function () { return Date.now() < Date.parse(C.saleEnds); }; C.sale = C.onSale();   // 할인은 이 시각에 저절로 끝남
-  var P = C.price, won = function (n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ',') + '원'; }; C.now = C.sale ? P.open : P.after; C.won = won(C.now);
-  [['won', C.won], ['won-open', won(P.open)], ['won-after', won(P.after)], ['size', P.m2 + '㎡']].forEach(function (r) { all('[data-' + r[0] + ']', function (e) { e.textContent = r[1]; }); });   // 가격과 넓이는 config.js 에서만
+  var won = C.money = function (n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ',') + '원'; }, put = function (q, t) { all(q, function (e) { e.textContent = t; }); };
+  C.sizes.forEach(function (s) { s.now = C.sale ? s.open : s.after; s.won = s.now ? won(s.now) : ''; });
+  C.list = C.sizes.filter(function (s) { return s.now; });   // 지금 살 수 있는 크기. 2월 금액을 안 정한 크기는 2월 1일부터 빠짐
+  var big = C.sizes[C.sizes.length - 1]; C.most = big.m2;
+  C.sizes.forEach(function (s) { all('[data-row="' + s.id + '"]', function (e) { e.hidden = !s.now; }); put('[data-won="' + s.id + '"]', s.won); put('[data-won-open="' + s.id + '"]', won(s.open)); put('[data-won-after="' + s.id + '"]', s.after ? won(s.after) : ''); put('[data-size="' + s.id + '"]', s.m2 + '㎡'); });   // 가격과 넓이는 config.js 에서만
+  put('[data-low]', C.list[0].won); put('[data-from]', C.list[0].name + ' ' + C.list[0].won + (C.list.length > 1 ? '부터' : '')); put('[data-slack]', C.slack + '㎡'); put('[data-wipe]', C.wipe + '일'); put('[data-valid]', C.valid + '일');
+  all('[data-steps]', function (e) { e.hidden = e.hidden || C.list.length < 2; });
   C.shop = C.sale ? C.littly : C.littlyAfter;   // 지금 열려 있는 리틀리 상품
-  C.pay = C.api ? 'toss' : C.shop || !real ? 'littly' : 'none';   // 실제 사이트에서 주소가 비어 있으면 결제 칸은 나오지 않음
+  C.pay = 'littly';   // 파일을 먼저 받고 견적서를 보낸 뒤 리틀리에서 결제받음. 이 페이지에는 결제 버튼이 없음
   C.files = !C.api && !!(C.shop || C.littly || C.littlyAfter || !real);   // 리틀리에서 결제한 분의 파일은 상품이 닫힌 뒤에도 받음
   all('.addr', function (e) { e.textContent = C.mail; });
   all('[data-open]', function (e) { e.hidden = !C.sale; }); all('[data-regular]', function (e) { e.hidden = C.sale; });
