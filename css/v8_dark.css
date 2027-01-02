@@ -429,8 +429,8 @@ footer .flogo img{display:block;height:32px;width:auto}
 .mbtn .bars::before,.mbtn .bars::after{content:"";position:absolute;left:0;width:20px;height:1px;background:currentColor;transition:transform .3s ease}
 .mbtn .bars::before{top:-6px}.mbtn .bars::after{top:6px}
 .top.open .mbtn .bars{background:transparent}.top.open .mbtn .bars::before{transform:translateY(6px) rotate(45deg)}.top.open .mbtn .bars::after{transform:translateY(-6px) rotate(-45deg)}
-.mnav{background:rgba(11,11,11,.97);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.mnav .w{display:flex;flex-direction:column;padding:8px 0 24px}
+.mnav{max-height:calc(100vh - 64px);overflow-y:auto;background:#0b0b0b;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.mnav .w{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;padding:8px 0 24px}
 .mnav a{padding:16px 0;font-size:19px;border-bottom:1px solid var(--rule);transition:color .2s,padding .3s}
 .mnav a:last-child{border-bottom:0}.mnav a:hover,.mnav a.on{color:var(--brass)}.mnav a:hover{padding-left:8px}
 .fnav{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:24px;padding-top:24px;border-top:1px solid var(--rule)}

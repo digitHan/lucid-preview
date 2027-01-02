@@ -59,7 +59,9 @@ body.over #stick,body.over #notes,body.over #shade{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 body.shared #title:before{content:"LUCID SPACE 모델투어";display:block;font-size:12px;letter-spacing:.02em;color:var(--blue);margin-bottom:3px}body.shared #title svg{top:34px}
-#menu{min-width:272px}#keys{margin:0;border-top:1px solid var(--line);padding:8px 13px 10px;font-size:14px}#keys div{display:grid;grid-template-columns:76px 1fr;padding:4px 0}#keys dt{color:var(--soft)}#keys dd{margin:0}@media(hover:hover) and (pointer:fine){#keys .t{display:none}}@media(hover:none),(pointer:coarse){#keys .d{display:none}}#msg span{display:block;margin-top:12px;font-size:16px;line-height:1.6;color:var(--soft)}#order{pointer-events:auto;display:flex;align-items:center;height:44px;padding:0 15px;background:var(--ink);color:#0b0b0b;white-space:nowrap}#order[hidden]{display:none}#link:not([hidden])~#order{display:none}@media(max-width:560px){#viewer header{flex-wrap:nowrap}#ends{position:static}#order{position:fixed;left:16px;right:72px;top:calc(14px + var(--t));justify-content:center}body.walked #head{margin-top:54px}body.walked #work{top:calc(140px + var(--t))}body.walked #mat{top:calc(136px + var(--t))}}
+#menu{min-width:272px}#keys{margin:0;border-top:1px solid var(--line);padding:8px 13px 10px;font-size:14px}#keys div{display:grid;grid-template-columns:76px 1fr;padding:4px 0}#keys dt{color:var(--soft)}#keys dd{margin:0}@media(hover:hover) and (pointer:fine){#keys .t{display:none}}@media(hover:none),(pointer:coarse){#keys .d{display:none}}#msg span{display:block;margin-top:12px;font-size:16px;line-height:1.6;color:var(--soft)}#order{pointer-events:auto;display:flex;align-items:center;height:44px;padding:0 15px;background:var(--ink);color:#0b0b0b;white-space:nowrap}#order[hidden]{display:none}#link:not([hidden])~#order{display:none}
+#head,#lchip{display:none!important}#back2{background:none!important;color:#1b1a18}
+
 </style></head><body>
 <div class="bar"><a href="../"><img src="./logo.svg" alt="LUCID SPACE" width="54" height="31"><i></i><span>모델투어</span></a><a class="r" href="#how">사용 방법</a></div>
 <div id="open"><div class="say"><h1>모델을 열고<br>바로 걸어 보세요</h1>
@@ -70,15 +72,15 @@ body.shared #title:before{content:"LUCID SPACE 모델투어";display:block;font-
 <section id="how"><h2>사용 방법</h2><div>
 <div class="step"><div><h3><b>1</b>모델을 저장합니다</h3></div><div><p><em>스케치업</em> 둘러볼 층과 지붕을 켠 채로 그대로 저장하면 됩니다. 재질을 칠해 두면 그 재질로 보입니다.</p><p><em>라이노</em> 음영 보기로 한 번 바꾼 뒤 저장합니다. 저장 창의 "작게 저장"은 꺼 주세요.</p></div></div>
 <div class="step"><div><h3><b>2</b>파일을 고릅니다</h3></div><div><p>컴퓨터에서는 이 화면에 파일을 끌어다 놓아도 됩니다. 폰에서는 카카오톡이나 메일로 받은 파일을 폰에 저장한 다음 고르세요.</p></div></div>
-<div class="step"><div><h3><b>3</b>걸어 다닙니다</h3></div><div><dl id="keys2"><div><dt>폰에서 걷기</dt><dd>왼쪽 아래 원을 가고 싶은 쪽으로 밉니다</dd></div><div><dt>둘러보기</dt><dd>화면을 손가락으로 밉니다</dd></div><div><dt>컴퓨터</dt><dd>W A S D로 걷고, 마우스로 끌어 둘러봅니다</dd></div><div><dt>바로 가기</dt><dd>바닥이나 평면도에서 갈 곳을 누릅니다</dd></div><div><dt>투어</dt><dd>누르면 방을 차례로 돌아봅니다</dd></div><div><dt>위에서</dt><dd>지붕을 열고 집 전체를 내려다봅니다</dd></div></dl><figure><img src="./how-walk.webp" alt="폰에서 견본 집 거실을 걸어 보는 화면" loading="lazy" width="640" height="1385"></figure></div></div>
-<div class="step"><div><h3><b>4</b>빛과 마감을 봅니다</h3></div><div><p>걷는 동안 창으로 드는 빛을 계산해 입힙니다. 다 되기 전에도 걸을 수 있습니다.</p><p>재질을 칠하지 않은 모델은 <em>마감</em>에서 바닥과 벽을 고를 수 있습니다. 재질을 길게 누르면 무늬 크기가 바뀝니다.</p></div></div>
+<div class="step"><div><h3><b>3</b>걸어 다닙니다</h3></div><div><dl id="keys2"><div><dt>폰에서 걷기</dt><dd>왼쪽 아래 원을 가고 싶은 쪽으로 밉니다</dd></div><div><dt>고개 돌리기</dt><dd>화면을 손가락으로 밉니다</dd></div><div><dt>컴퓨터</dt><dd>W A S D로 걷고, 마우스로 끌어 둘러봅니다</dd></div><div><dt>바로 가기</dt><dd>바닥을 누르거나, 오른쪽 아래 평면도를 펴고 갈 곳을 누릅니다</dd></div><div><dt>둘러보기</dt><dd>평면도 아래에서 누르면 방을 차례로 돌아봅니다</dd></div><div><dt>위에서 보기</dt><dd>지붕을 열고 집 전체를 내려다봅니다</dd></div><div><dt>이미지 저장</dt><dd>지금 보는 장면을 사진 파일로 저장합니다</dd></div></dl><figure><img src="./how-walk.webp" alt="폰에서 견본 집을 걸어 보며 평면도를 편 화면" loading="lazy" width="640" height="1385"></figure></div></div>
+<div class="step"><div><h3><b>4</b>빛과 마감을 봅니다</h3></div><div><p>걷는 동안 창으로 드는 빛을 계산해 입힙니다. 다 되기 전에도 걸을 수 있습니다.</p><p>재질을 칠하지 않은 모델은 평면도 아래 <em>마감</em>에서 바닥과 벽을 고를 수 있습니다. 재질을 길게 누르면 무늬 크기가 바뀝니다.</p></div></div>
 </div></section>
 
 <section id="fix"><h2>잘 안 될 때</h2><div>
 <details><summary>파일을 읽지 못했다고 나와요</summary><p>스케치업에서 다른 이름으로 저장을 누르고, 파일 형식을 예전 버전(2020이나 2017)으로 골라 저장한 뒤 다시 열어 보세요. 라이노는 Rhino 7 형식으로 저장해 보세요.</p></details>
 <details><summary>파일이 너무 크다고 나와요</summary><p>사람, 나무, 세밀한 가구를 빼고 저장하세요. 스케치업의 모델 정보 창 통계에서 안 쓰는 항목 지우기(Purge Unused)를 누르면 파일이 많이 작아집니다. 큰 모델은 폰보다 컴퓨터에서 잘 열립니다.</p></details>
 <details><summary>집이 안 보이거나 일부만 보여요</summary><p>투어에는 저장할 때 켜 둔 것만 나옵니다. 태그(레이어)와 숨긴 것을 모두 켜고 다시 저장해 주세요.</p></details>
-<details><summary>크기가 이상해요</summary><p>모델의 단위를 확인해 주세요. 화면 위 이름 아래에 한 층의 실내 면적과 층고가 나오니, 도면과 견주어 보면 바로 알 수 있습니다.</p></details>
+<details><summary>크기가 이상해요</summary><p>모델의 단위를 확인해 주세요. 문 높이처럼 크기를 아는 곳을 줄자 도구로 재 보고, 실제와 다르면 크기를 맞춰 다시 저장해 주세요.</p></details>
 <details><summary>다른 사람에게 보낼 수 있나요</summary><p>지금은 파일을 연 기기에서만 볼 수 있습니다. 건축주에게 링크로 보내려면 사진 같은 투어를 신청해 주세요.</p></details>
 </div></section>
 

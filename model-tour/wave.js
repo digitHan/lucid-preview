@@ -36,7 +36,7 @@ export class Wave {
   /** m: one message from the page */
   on(m) { if (m.reset) this.reset(m.reset); if (m.size) this.size(...m.size); if (m.digits) { this.put('tN', m.digits.im); this.cells = m.digits.cells; } if (m.pic) this.pic = m.pic; for (const k of ['tS', 'tI', 'tF']) if (m[k]) { this.put(k, m[k]); this['has' + k[1]] = 1; m[k].close?.(); } if (m.p !== undefined) this.want = m.p; }
   frame(dt) {
-    if (this.gone || !this.w) return; dt = Math.min(dt, .1); this.time += dt; const g = this.g, e = this.end; if (this.hasI) this.drawn = Math.min(1, this.drawn + dt / 2.3); if (this.hasF) this.fin = Math.min(1, this.fin + dt / .5);
+    if (this.gone || !this.w) return; dt = Math.min(Math.max(dt, 0), .1); this.time += dt; const g = this.g, e = this.end; if (this.hasI) this.drawn = Math.min(1, this.drawn + dt / 2.3); if (this.hasF) this.fin = Math.min(1, this.fin + dt / .5);
     // the number follows what has arrived; it never runs ahead of it
     this.shown = Math.min(this.want, this.shown + Math.min(dt * .95, Math.max((this.want - this.shown) * (1 - Math.exp(-dt * 4.5)), dt * (this.want >= 1 ? .4 : .06)))); if (this.want >= 1 && this.shown > .9994) { this.shown = 1; this.seen += dt; if (this.seen > .22) this.end = Math.min(1, e + dt / (this.still ? .35 : .95)); }
     const E = this.end, ease = E * E * (3 - 2 * E), W = this.c.width, H = this.c.height, em = Math.min(W * .245, H * .30, 250 * W / this.w), p = this.still ? Math.max(this.shown * .55, ease) : this.shown * .86 + .02 + ease * .5, amp = this.still ? 0 : .040 + .014 * Math.sin(this.time * .7) + .055 * Math.sin(Math.PI * Math.min(1, ease * 1.1));
